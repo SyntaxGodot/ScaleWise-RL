@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Data & artifacts
+data/raw/
+data/cache/
+*.parquet
+!tests/fixtures/*.parquet
+mlruns/
+.dvc/cache/
+checkpoints/
+*.pt
+*.onnx
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Node (dashboard, added later)
+node_modules/
+dist/
