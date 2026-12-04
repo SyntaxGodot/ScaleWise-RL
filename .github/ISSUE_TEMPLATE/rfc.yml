@@ -1,0 +1,30 @@
+name: Request for Comments (RFC)
+description: Propose a major architectural change
+title: "[RFC]: "
+labels: ["rfc", "architecture"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please read the CONTRIBUTING.md guide on RFCs before submitting.**
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: A brief explanation of the proposed change.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: Why are we doing this? What use cases does it support? What is the expected outcome?
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Detailed Design
+      description: This is the technical portion of the RFC. Explain the design in sufficient detail.
+    validations:
+      required: true
