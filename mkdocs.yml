@@ -1,0 +1,57 @@
+site_name: CloudRL Documentation
+site_description: Constrained & Multi-agent RL for cloud autoscaling
+site_author: SyntaxGodot
+repo_url: https://github.com/SyntaxGodot/ScaleWise-RL
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - toc.integrate
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Installation: getting-started/installation.md
+    - Quickstart: getting-started/quickstart.md
+  - Concepts:
+    - Architecture: concepts/architecture.md
+    - Constrained RL: concepts/constrained-rl.md
+  - API Reference:
+    - Interfaces: api/interfaces.md
+    - Simulator: api/simulator.md
+    - Agents: api/agents.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            show_source: false
+            show_root_heading: true
