@@ -1,0 +1,35 @@
+name: Nightly E2E & Chaos
+
+on:
+  schedule:
+    - cron: '0 2 * * *' # 2 AM UTC every day
+  workflow_dispatch:    # Allow manual trigger
+
+jobs:
+  chaos-testing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          
+      - name: Install uv
+        run: curl -LsSf https://astral.sh/uv/install.sh | sh
+        
+      - name: Install dependencies
+        run: uv sync
+        
+      - name: Run Chaos & Stress Tests
+        run: uv run pytest tests/chaos/ tests/stress/ -v --tb=long
+        
+      - name: Notify Slack on Failure
+        if: failure()
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          fields: repo,message,commit,author,action,eventName,ref,workflow
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
