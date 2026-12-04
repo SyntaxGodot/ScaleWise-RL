@@ -1,8 +1,18 @@
 [project]
 name = "cloudrl"
 version = "0.1.0"
-description = "CloudRL: Constrained & Multi-agent RL for cloud autoscaling"
+description = "Constrained & Multi-agent RL for cloud autoscaling, scheduling, and 5G slicing"
+readme = "README.md"
 requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "SyntaxGodot", email = "maintainer@cloudrl.dev" }
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+]
 dependencies = [
     "numpy>=1.26",
     "torch>=2.1",
@@ -10,6 +20,20 @@ dependencies = [
     "pyyaml>=6.0",
     "prometheus-client>=0.19",
     "structlog>=24.1",
+    "fastapi>=0.109",
+    "uvicorn>=0.27",
+    "httpx>=0.26",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+    "pytest-benchmark>=4.0",
+    "hypothesis>=6.98",
+    "mypy>=1.8",
+    "ruff>=0.3",
+    "types-pyyaml>=6.0",
 ]
 
 [build-system]
@@ -18,5 +42,27 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/cloudrl"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+addopts = "--cov=cloudrl --cov-report=term-missing --cov-fail-under=85"
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM"]
+ignore = ["E501"] # line too long (handled by formatter)
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
