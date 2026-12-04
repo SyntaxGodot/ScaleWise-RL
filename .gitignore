@@ -1,37 +1,64 @@
 # Python
 __pycache__/
 *.py[cod]
-*.egg-info/
-.venv/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-dist/
+*$py.class
+*.so
+.Python
 build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
 
-# Env / secrets
+# Environments
 .env
-.env.*
-!.env.example
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
 
-# Data & artifacts
-data/raw/
-data/cache/
-*.parquet
-!tests/fixtures/*.parquet
-mlruns/
-.dvc/cache/
-checkpoints/
-*.pt
-*.onnx
-
-# IDE / OS
+# IDEs
 .vscode/
 .idea/
-.DS_Store
+*.swp
+*.swo
+*~
 
-# Node (dashboard, added later)
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Typing
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+
+# Data & Checkpoints
+data/raw/
+checkpoints/
+mlruns/
+*.pt
+*.pth
+*.onnx
+
+# Node
 node_modules/
 dist/
