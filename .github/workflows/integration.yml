@@ -1,0 +1,32 @@
+name: Integration
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  docker-compose-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Build and start the stack
+        run: docker-compose up -d --build
+        
+      - name: Wait for API to be healthy
+        run: |
+          echo "Waiting for API to start..."
+          sleep 10
+          curl --fail http://localhost:8000/health || exit 1
+          
+      - name: Run an integration query
+        run: |
+          curl -X POST http://localhost:8000/predict \
+            -H "Content-Type: application/json" \
+            -d '{"observation": [0.5, 0.5, 0.5, 1.0, 1.0, 1.0, 0.0]}'
+            
+      - name: Tear down
+        if: always()
+        run: docker-compose down -v
