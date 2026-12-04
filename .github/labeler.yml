@@ -1,0 +1,19 @@
+documentation:
+  - changed-files:
+    - any-glob-to-any-file: ['docs/**', '*.md', 'README.md']
+
+infrastructure:
+  - changed-files:
+    - any-glob-to-any-file: ['infra/**', 'helm/**', 'terraform/**', 'docker-compose*.yml', '.github/workflows/**']
+
+core-logic:
+  - changed-files:
+    - any-glob-to-any-file: ['src/cloudrl/interfaces/**', 'src/cloudrl/simulator/**']
+
+agents:
+  - changed-files:
+    - any-glob-to-any-file: ['src/cloudrl/agents/**', 'src/cloudrl/training/**', 'src/cloudrl/constraints/**']
+
+tests:
+  - changed-files:
+    - any-glob-to-any-file: ['tests/**']
