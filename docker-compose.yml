@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: cloudrl
+      POSTGRES_PASSWORD: cloudrl
+      POSTGRES_DB: cloudrl
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.10.0
+    ports:
+      - "5000:5000"
+    command: mlflow server --backend-store-uri postgresql://cloudrl:cloudrl@postgres:5432/cloudrl --default-artifact-root /mlruns --host 0.0.0.0
+    depends_on:
+      - postgres
+    volumes:
+      - mlruns:/mlruns
+
+  api:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.serve
+    ports:
+      - "8000:8000"
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - REDIS_HOST=redis
+      - DB_HOST=postgres
+    depends_on:
+      - mlflow
+      - redis
+      - postgres
+
+volumes:
+  pgdata:
+  mlruns:
