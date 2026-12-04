@@ -1,0 +1,22 @@
+name: Helm Lint
+
+on:
+  pull_request:
+    paths:
+      - 'helm/**'
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Helm Lint
+        uses: WyriHaximus/github-action-helm3@v3
+        with:
+          exec: helm lint helm/cloudrl/
+          
+      - name: Helm Template
+        uses: WyriHaximus/github-action-helm3@v3
+        with:
+          exec: helm template helm/cloudrl/ --debug
