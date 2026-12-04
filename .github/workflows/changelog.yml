@@ -1,0 +1,30 @@
+name: Changelog Generator
+
+on:
+  release:
+    types: [created]
+
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          
+      - name: Generate Changelog
+        uses: heinrichreimer/github-changelog-generator-action@v2.3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          onlyLastTag: "true"
+          stripHeaders: "true"
+          output: "CHANGELOG_NEW.md"
+          
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "docs: update changelog for new release"
+          title: "docs: update CHANGELOG.md"
+          body: "Auto-generated changelog for the latest release."
+          branch: "changelog-update"
+          delete-branch: true
