@@ -1,3 +1,5 @@
+"""Explainability contract (SHAP, attention maps, decision traces)."""
+
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
@@ -13,6 +15,7 @@ from cloudrl.interfaces.environment import ObservationT
 
 @dataclass(frozen=True, slots=True)
 class Explanation:
+    """A single explanation record."""
 
     method: str
     action: Any
@@ -29,12 +32,12 @@ class Explanation:
 
 
 class ExplainerABC(ABC):
-    """Produces :class:`Explanation` objects for a trained agent."""
+    """Produces Explanation objects for a trained agent."""
 
     @property
     @abstractmethod
     def method_name(self) -> str:
-        """Return the stable method name (``"shap"``, ``"attention"``, ...)."""
+        """Return the stable method name (e.g., "shap", "attention")."""
 
     @abstractmethod
     def explain(
@@ -45,8 +48,12 @@ class ExplainerABC(ABC):
         top_k: int = 10,
     ) -> Explanation:
         """Explain the agent's action for a given observation.
-
+        
         Args:
-            agent: A *trained* agent. Implementations must not call ``agent.update``.
-            observation: The observation to explain.
-            top_k: Optional; number of features to include in the summary.
+            agent: The trained agent.
+            observation: The observation that was explained.
+            top_k: Return at most top_k features in summary.
+            
+        Returns:
+            An Explanation.
+        """
