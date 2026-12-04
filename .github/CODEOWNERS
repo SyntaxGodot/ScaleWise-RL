@@ -1,0 +1,10 @@
+# Default owners for everything in the repo
+*       @SyntaxGodot
+
+# Core interfaces require Principal Architect approval
+/src/cloudrl/interfaces/    @SyntaxGodot
+/src/cloudrl/configs/       @SyntaxGodot
+
+# CI/CD and Infrastructure
+/.github/                   @SyntaxGodot
+/infra/                     @SyntaxGodot
