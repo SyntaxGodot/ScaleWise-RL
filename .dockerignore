@@ -11,5 +11,6 @@ notebooks/
 data/
 checkpoints/
 *.md
+!README.md
 LICENSE
 Makefile
