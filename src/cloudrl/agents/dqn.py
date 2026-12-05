@@ -31,7 +31,7 @@ class QNetwork(nn.Module):
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.net(x)  # type: ignore[no-any-return]  # type: ignore[no-any-return]
+        return self.net(x)  # type: ignore[no-any-return]
 
 
 class DQNAgent(AgentABC):

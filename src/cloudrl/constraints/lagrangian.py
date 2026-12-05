@@ -82,4 +82,4 @@ class LagrangianConstraint(ConstraintABC):
         return {"lambda": self._lambda}
 
     def load_state_dict(self, state: Mapping[str, object]) -> None:
-        self._lambda = float(state.get("lambda", 0.0))  # type: ignore[arg-type]  # type: ignore[arg-type]
+        self._lambda = float(state.get("lambda", 0.0))  # type: ignore[arg-type]
