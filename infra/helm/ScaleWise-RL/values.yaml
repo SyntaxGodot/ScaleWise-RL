@@ -1,0 +1,26 @@
+# Default values for ScaleWise-RL.
+replicaCount: 2
+
+image:
+  repository: ghcr.io/syntaxgodot/scalewise-rl/cloudrl-api
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+
+resources:
+  limits:
+    cpu: 1000m
+    memory: 2Gi
+  requests:
+    cpu: 500m
+    memory: 1Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
