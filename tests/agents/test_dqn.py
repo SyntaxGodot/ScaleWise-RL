@@ -39,4 +39,5 @@ def test_dqn_checkpoint() -> None:
     new_agent.load_state_dict(state)
     
     obs = np.zeros(11, dtype=np.float32)
-    assert agent.act(obs).action == new_agent.act(obs).action
+    # FIX: Use deterministic=True so it doesn't randomly explore during the test
+    assert agent.act(obs, deterministic=True).action == new_agent.act(obs, deterministic=True).action
