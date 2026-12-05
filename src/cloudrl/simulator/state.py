@@ -30,16 +30,16 @@ class ClusterState:
             mem_utilization=np.zeros(num_servers, dtype=np.float32),
         )
     def to_interface(self) -> "IClusterState":
-    """Convert internal state to the interface contract."""
-    from cloudrl.interfaces.simulator import ClusterState as IClusterState
-    import numpy as np
-    return IClusterState(
-        time=self.time,
-        utilization=np.stack([self.cpu_utilization, self.mem_utilization, np.zeros_like(self.cpu_utilization)], axis=1),
-        queue_depth=np.zeros(self.num_servers, dtype=np.int32),
-        throughput_rps=np.zeros(self.num_servers, dtype=np.float32),
-        p95_latency_ms=0.0,
-        availability=1.0,
-        active_nodes=np.ones(self.num_servers, dtype=np.bool_),
-        price=__import__("cloudrl.interfaces.types", fromlist=["MoneyPower"]).MoneyPower(cost_usd=0.0, energy_wh=0.0),
-    )
+        """Convert internal state to the interface contract."""
+        from cloudrl.interfaces.simulator import ClusterState as IClusterState
+        import numpy as np
+        return IClusterState(
+            time=self.time,
+            utilization=np.stack([self.cpu_utilization, self.mem_utilization, np.zeros_like(self.cpu_utilization)], axis=1),
+            queue_depth=np.zeros(self.num_servers, dtype=np.int32),
+            throughput_rps=np.zeros(self.num_servers, dtype=np.float32),
+            p95_latency_ms=0.0,
+            availability=1.0,
+            active_nodes=np.ones(self.num_servers, dtype=np.bool_),
+            price=__import__("cloudrl.interfaces.types", fromlist=["MoneyPower"]).MoneyPower(cost_usd=0.0, energy_wh=0.0),
+        )
