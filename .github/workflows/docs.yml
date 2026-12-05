@@ -12,6 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          
       - name: Configure Git Credentials
         run: |
           git config user.name github-actions[bot]
@@ -25,8 +28,10 @@ jobs:
       - name: Install uv
         run: curl -LsSf https://astral.sh/uv/install.sh | sh
         
-      - name: Install MkDocs
-        run: uv pip install mkdocs-material mkdocstrings[python]
+      - name: Install dependencies
+        # FIX: Use uv sync with the docs extra
+        run: uv sync --extra docs
         
       - name: Deploy Docs
+        # FIX: Use uv run to execute inside the .venv
         run: uv run mkdocs gh-deploy --force
