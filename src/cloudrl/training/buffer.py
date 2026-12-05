@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-import random
-from typing import Any, Mapping
+from collections.abc import Mapping
 
 import numpy as np
 import numpy.typing as npt
@@ -14,7 +13,7 @@ class ReplayBuffer:
 
     def __init__(self, capacity: int, obs_dim: int, seed: int = 42) -> None:
         """Initialize the buffer.
-        
+
         Args:
             capacity: Maximum number of transitions to store.
             obs_dim: Dimension of the observation space.
@@ -24,14 +23,14 @@ class ReplayBuffer:
         self.obs_dim = obs_dim
         self.ptr = 0
         self.size = 0
-        
+
         # Pre-allocate memory for efficiency
         self.obs = np.zeros((capacity, obs_dim), dtype=np.float32)
         self.actions = np.zeros(capacity, dtype=np.int64)
         self.rewards = np.zeros(capacity, dtype=np.float32)
         self.next_obs = np.zeros((capacity, obs_dim), dtype=np.float32)
         self.dones = np.zeros(capacity, dtype=np.float32)
-        
+
         self._rng = np.random.default_rng(seed)
 
     def add(
@@ -48,7 +47,7 @@ class ReplayBuffer:
         self.rewards[self.ptr] = reward
         self.next_obs[self.ptr] = next_obs
         self.dones[self.ptr] = float(done)
-        
+
         self.ptr = (self.ptr + 1) % self.capacity
         self.size = min(self.size + 1, self.capacity)
 
@@ -56,9 +55,9 @@ class ReplayBuffer:
         """Sample a random batch of transitions."""
         if self.size < batch_size:
             raise ValueError(f"Not enough samples in buffer ({self.size} < {batch_size})")
-            
+
         indices = self._rng.choice(self.size, size=batch_size, replace=False)
-        
+
         return {
             "obs": self.obs[indices],
             "actions": self.actions[indices],

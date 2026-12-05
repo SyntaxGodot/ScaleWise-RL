@@ -1,6 +1,5 @@
 """Tests for stdlib interception."""
 
-import logging
 from cloudrl.logging.interceptors import intercept_stdlib_logging
 
 

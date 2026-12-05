@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Any, Mapping
+from collections.abc import Mapping
+from typing import Any
 
 import numpy as np
 import pytest
@@ -48,7 +49,7 @@ class _DummyAgent(AgentABC):
     def load_state_dict(self, state: Mapping[str, Any]) -> None:
         return None
 
-    def to(self, device: torch.device | str) -> "AgentABC":
+    def to(self, device: torch.device | str) -> AgentABC:
         return self
 
 

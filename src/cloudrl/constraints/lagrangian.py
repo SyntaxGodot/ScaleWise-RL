@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from typing import Any, Mapping
+from collections.abc import Mapping
 
 from cloudrl.interfaces.constraint import ConstraintABC, ConstraintSignal
 
 
 class LagrangianConstraint(ConstraintABC):
     """Updates a Lagrange multiplier (lambda) based on constraint violations.
-    
+
     If the agent violates the SLA, lambda increases (penalty grows).
     If the agent is safe, lambda decays back to zero.
     """
@@ -22,7 +22,7 @@ class LagrangianConstraint(ConstraintABC):
         lambda_init: float = 0.0,
     ) -> None:
         """Initialize the constraint.
-        
+
         Args:
             constraint_name: The key in `info["cost"]` to monitor.
             budget: The maximum allowed average violation rate.
@@ -32,7 +32,7 @@ class LagrangianConstraint(ConstraintABC):
         self.constraint_name = constraint_name
         self.budget = budget
         self.lr_lambda = lr_lambda
-        
+
         self._lambda = lambda_init
         self._episode_cost = 0.0
         self._step_count = 0
@@ -50,24 +50,24 @@ class LagrangianConstraint(ConstraintABC):
         cost = per_constraint_cost.get(self.constraint_name, 0.0)
         self._episode_cost += cost
         self._step_count += 1
-        
+
         # Penalty = lambda * cost
         penalty = self._lambda * cost
-        
+
         return ConstraintSignal(
             penalty=penalty,
             multipliers={self.constraint_name: self._lambda},
             per_constraint_cost={self.constraint_name: cost},
             per_constraint_budget={self.constraint_name: self.budget},
             violation=cost > 0,
-            severity=2 if cost > 0 else 0
+            severity=2 if cost > 0 else 0,
         )
 
     def update(self, signal: ConstraintSignal) -> None:
         """Update lambda using dual gradient ascent."""
         # Calculate average cost over the episode
         avg_cost = self._episode_cost / max(1, self._step_count)
-        
+
         # Gradient ascent on lambda
         # If avg_cost > budget, lambda increases
         grad = avg_cost - self.budget

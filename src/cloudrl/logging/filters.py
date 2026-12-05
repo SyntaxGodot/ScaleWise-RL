@@ -4,27 +4,25 @@ from __future__ import annotations
 
 import logging
 import random
-from typing import Any, MutableMapping
-
-import structlog
+from collections.abc import MutableMapping
+from typing import Any
 
 # Keys whose values should never appear in logs
-SENSITIVE_KEYS = frozenset({
-    "password", "secret", "token", "api_key", "access_key",
-    "auth", "credential", "jwt"
-})
+SENSITIVE_KEYS = frozenset(
+    {"password", "secret", "token", "api_key", "access_key", "auth", "credential", "jwt"}
+)
 
 
 def redact_secrets(
     logger: logging.Logger, method_name: str, event_dict: MutableMapping[str, Any]
 ) -> MutableMapping[str, Any]:
     """Structlog processor that redacts sensitive keys.
-    
+
     Args:
         logger: The wrapped logger object.
         method_name: The name of the log method (e.g., "info").
         event_dict: The dictionary of log fields.
-        
+
     Returns:
         The mutated event dictionary with secrets replaced by "***".
     """
@@ -36,14 +34,14 @@ def redact_secrets(
 
 class SamplingFilter(logging.Filter):
     """Filter that drops a random fraction of DEBUG/INFO logs.
-    
+
     Useful in production to prevent log flooding without losing all context.
     ERROR and CRITICAL logs are never dropped.
     """
 
     def __init__(self, sample_rate: float) -> None:
         """Initialize the filter.
-        
+
         Args:
             sample_rate: Fraction of low-level logs to keep (0.0 to 1.0).
         """
@@ -80,4 +78,3 @@ def add_context(
         if k not in event_dict:
             event_dict[k] = v
     return event_dict
-    

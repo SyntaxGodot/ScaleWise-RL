@@ -16,7 +16,7 @@ class ConfigError(CloudRLError):
         details: dict[str, Any] | None = None,
     ) -> None:
         """Initialize the error.
-        
+
         Args:
             message: The error message.
             details: Optional context (e.g., file path).
@@ -26,14 +26,14 @@ class ConfigError(CloudRLError):
 
 class ValidationError(ConfigError):
     """Raised when configuration data fails Pydantic validation."""
-    
+
     def __init__(
         self,
         message: str,
         details: dict[str, Any] | None = None,
     ) -> None:
         """Initialize the error.
-        
+
         Args:
             message: The error message.
             details: Optional context (e.g., specific field errors).

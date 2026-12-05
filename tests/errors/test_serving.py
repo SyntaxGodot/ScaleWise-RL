@@ -1,7 +1,7 @@
 """Tests for serving errors."""
 
-from cloudrl.errors.serving import InferenceError, ModelNotFoundError
 from cloudrl.errors.base import ErrorCode
+from cloudrl.errors.serving import InferenceError, ModelNotFoundError
 
 
 def test_inference_error() -> None:

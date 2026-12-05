@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
-from typing import Iterator, Mapping
 
 import numpy as np
 import numpy.typing as npt
@@ -46,9 +46,7 @@ class WorkloadSourceABC(ABC):
         """Stable identifier for this source (e.g. ``"google-cluster-v3"``)."""
 
     @abstractmethod
-    def arrivals_between(
-        self, start: SimTime, end: SimTime
-    ) -> list[TraceRecord]:
+    def arrivals_between(self, start: SimTime, end: SimTime) -> list[TraceRecord]:
         """Return all records whose arrival time is in ``[start, end)``.
 
         Implementations must be idempotent: calling twice with the same window

@@ -1,8 +1,6 @@
 """Tests for math utilities."""
 
-import pytest
-
-from cloudrl.utils.math import safe_div, ema, percentile
+from cloudrl.utils.math import ema, percentile, safe_div
 
 
 def test_safe_div() -> None:

@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-import numpy as np
-from typing import Iterator
+from collections.abc import Iterator
 
-from cloudrl.interfaces.types import ResourceVector, SimTime, TraceId
+import numpy as np
+
+from cloudrl.interfaces.types import ResourceVector, SimTime
 from cloudrl.interfaces.workload import TraceRecord
 from cloudrl.workloads.base import WorkloadSource
 
@@ -29,12 +30,14 @@ class PoissonWorkload(WorkloadSource):
                 break
             demand = ResourceVector(cpu_cores=1.0, memory_gib=2.0, network_gbps=0.1)
             duration = float(self._rng.exponential(10.0))
-            records.append(TraceRecord(
-                arrival_time=SimTime(t),
-                duration=duration,
-                demand=demand,
-                trace_id=self.trace_id,
-            ))
+            records.append(
+                TraceRecord(
+                    arrival_time=SimTime(t),
+                    duration=duration,
+                    demand=demand,
+                    trace_id=self.trace_id,
+                )
+            )
         return records
 
     def __iter__(self) -> Iterator[TraceRecord]:

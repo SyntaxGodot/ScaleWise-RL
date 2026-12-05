@@ -21,7 +21,7 @@ class RetryableError(CloudRLError):
         retry_after_seconds: float = 1.0,
     ) -> None:
         """Initialize the error.
-        
+
         Args:
             message: The error message.
             details: Optional context.

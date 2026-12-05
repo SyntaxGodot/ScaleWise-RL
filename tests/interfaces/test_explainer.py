@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Mapping
+from typing import Any
 
 import numpy as np
 import pytest
@@ -24,18 +24,22 @@ def test_explanation_valid() -> None:
 def test_explanation_rejects_2d() -> None:
     with pytest.raises(ValueError):
         Explanation(
-            method="m", action=0,
+            method="m",
+            action=0,
             feature_attributions=np.zeros((2, 2), dtype=np.float32),
-            feature_names=["a", "b"], summary="x",
+            feature_names=["a", "b"],
+            summary="x",
         )
 
 
 def test_explanation_rejects_misaligned_names() -> None:
     with pytest.raises(ValueError):
         Explanation(
-            method="m", action=0,
+            method="m",
+            action=0,
             feature_attributions=np.zeros(3, dtype=np.float32),
-            feature_names=["a"], summary="x",
+            feature_names=["a"],
+            summary="x",
         )
 
 
@@ -46,7 +50,8 @@ class _Expl(ExplainerABC):
 
     def explain(self, agent: Any, observation: np.ndarray, *, top_k: int = 10) -> Explanation:  # type: ignore[type-arg]
         return Explanation(
-            method="dummy", action=0,
+            method="dummy",
+            action=0,
             feature_attributions=np.zeros(observation.shape[0], dtype=np.float32),
             feature_names=[f"f{i}" for i in range(observation.shape[0])],
             summary="zero",

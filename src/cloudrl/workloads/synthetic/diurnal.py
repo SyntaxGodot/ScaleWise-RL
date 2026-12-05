@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+
 import numpy as np
-from typing import Iterator
 
 from cloudrl.interfaces.types import ResourceVector, SimTime
 from cloudrl.interfaces.workload import TraceRecord
@@ -30,19 +31,23 @@ class DiurnalWorkload(WorkloadSource):
         records = []
         t = 0.0
         while t < float(self.horizon):
-            current_rate = self.base_rate + self.amplitude * np.sin(2 * np.pi * t / float(self.horizon))
+            current_rate = self.base_rate + self.amplitude * np.sin(
+                2 * np.pi * t / float(self.horizon)
+            )
             current_rate = max(0.01, current_rate)
             inter_arrival = self._rng.exponential(1.0 / current_rate)
             t += inter_arrival
             if t >= float(self.horizon):
                 break
             demand = ResourceVector(cpu_cores=0.5, memory_gib=1.0, network_gbps=0.05)
-            records.append(TraceRecord(
-                arrival_time=SimTime(t),
-                duration=5.0,
-                demand=demand,
-                trace_id=self.trace_id,
-            ))
+            records.append(
+                TraceRecord(
+                    arrival_time=SimTime(t),
+                    duration=5.0,
+                    demand=demand,
+                    trace_id=self.trace_id,
+                )
+            )
         return records
 
     def __iter__(self) -> Iterator[TraceRecord]:

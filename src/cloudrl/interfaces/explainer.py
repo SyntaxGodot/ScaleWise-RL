@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 import numpy as np
 import numpy.typing as npt
@@ -48,12 +49,12 @@ class ExplainerABC(ABC):
         top_k: int = 10,
     ) -> Explanation:
         """Explain the agent's action for a given observation.
-        
+
         Args:
             agent: The trained agent.
             observation: The observation that was explained.
             top_k: Return at most top_k features in summary.
-            
+
         Returns:
             An Explanation.
         """

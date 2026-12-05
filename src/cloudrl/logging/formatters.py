@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import json
 import logging
-from datetime import datetime, timezone
-from typing import Any, Mapping
+from datetime import UTC, datetime
+from typing import Any
 
 
 class JSONFormatter(logging.Formatter):
@@ -17,10 +17,10 @@ class JSONFormatter(logging.Formatter):
 
     def format(self, record: logging.LogRecord) -> str:
         """Format the record.
-        
+
         Args:
             record: The standard library log record.
-            
+
         Returns:
             A JSON string.
         """
@@ -34,7 +34,7 @@ class JSONFormatter(logging.Formatter):
         if hasattr(record, "timestamp") and record.timestamp:
             payload["timestamp"] = record.timestamp
         else:
-            payload["timestamp"] = datetime.now(timezone.utc).isoformat()
+            payload["timestamp"] = datetime.now(UTC).isoformat()
 
         # Include extra fields injected by structlog or manually
         if hasattr(record, "_extra"):
@@ -56,7 +56,7 @@ class ConsoleFormatter(logging.Formatter):
 
     def __init__(self, include_timestamp: bool = True) -> None:
         """Initialize the formatter.
-        
+
         Args:
             include_timestamp: Whether to prepend the time to each line.
         """

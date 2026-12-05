@@ -2,19 +2,19 @@
 
 from __future__ import annotations
 
-from typing import Sequence
+from collections.abc import Sequence
 
 import numpy as np
 
 
 def safe_div(numerator: float, denominator: float, default: float = 0.0) -> float:
     """Divide two numbers, returning a default if the denominator is zero.
-    
+
     Args:
         numerator: The top of the fraction.
         denominator: The bottom of the fraction.
         default: Value to return if denominator is 0.
-        
+
     Returns:
         The divided value or default.
     """
@@ -25,11 +25,11 @@ def safe_div(numerator: float, denominator: float, default: float = 0.0) -> floa
 
 def ema(values: Sequence[float], alpha: float = 0.1) -> float:
     """Calculate the Exponential Moving Average of a sequence.
-    
+
     Args:
         values: The sequence of numbers.
         alpha: The smoothing factor (0 < alpha <= 1).
-        
+
     Returns:
         The final EMA value.
     """
@@ -37,7 +37,7 @@ def ema(values: Sequence[float], alpha: float = 0.1) -> float:
         raise ValueError("Cannot calculate EMA of empty sequence")
     if not 0 < alpha <= 1:
         raise ValueError("alpha must be in (0, 1]")
-        
+
     current_ema = values[0]
     for val in values[1:]:
         current_ema = (val * alpha) + (current_ema * (1 - alpha))
@@ -46,11 +46,11 @@ def ema(values: Sequence[float], alpha: float = 0.1) -> float:
 
 def percentile(values: Sequence[float], p: float) -> float:
     """Calculate the p-th percentile of a sequence.
-    
+
     Args:
         values: The sequence of numbers.
         p: The percentile to calculate (0 <= p <= 100).
-        
+
     Returns:
         The percentile value.
     """

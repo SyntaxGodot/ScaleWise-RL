@@ -1,7 +1,7 @@
 """Tests for simulator errors."""
 
-from cloudrl.errors.simulator import SimulationError, TopologyError
 from cloudrl.errors.base import ErrorCode
+from cloudrl.errors.simulator import SimulationError, TopologyError
 
 
 def test_simulation_error() -> None:

@@ -10,15 +10,34 @@ import cloudrl.interfaces as iface
 
 def test_public_names_exported() -> None:
     required = {
-        "SimulatorABC", "ClusterState", "SimulatorStepResult",
-        "CloudEnvABC", "AgentABC", "ActResult", "UpdateStats",
-        "ConstraintABC", "ConstraintSignal",
-        "WorkloadSourceABC", "TraceRecord",
-        "BaselinePolicyABC", "TrainerABC", "TrainingConfigProtocol",
-        "EvaluatorABC", "EvalReport", "ExplainerABC", "Explanation",
-        "InferenceServiceABC", "PredictRequest", "PredictResponse",
-        "ActionSpaceKind", "SLABudget", "ResourceVector", "MoneyPower",
-        "RNG", "Severity", "SLAKind",
+        "SimulatorABC",
+        "ClusterState",
+        "SimulatorStepResult",
+        "CloudEnvABC",
+        "AgentABC",
+        "ActResult",
+        "UpdateStats",
+        "ConstraintABC",
+        "ConstraintSignal",
+        "WorkloadSourceABC",
+        "TraceRecord",
+        "BaselinePolicyABC",
+        "TrainerABC",
+        "TrainingConfigProtocol",
+        "EvaluatorABC",
+        "EvalReport",
+        "ExplainerABC",
+        "Explanation",
+        "InferenceServiceABC",
+        "PredictRequest",
+        "PredictResponse",
+        "ActionSpaceKind",
+        "SLABudget",
+        "ResourceVector",
+        "MoneyPower",
+        "RNG",
+        "Severity",
+        "SLAKind",
     }
     missing = required - set(iface.__all__)
     assert not missing, f"missing exports: {sorted(missing)}"
@@ -38,8 +57,20 @@ def test_no_intra_repo_imports_in_interfaces() -> None:
 
     allowed_prefixes = ("cloudrl.interfaces", "numpy", "torch", "pydantic")
     stdlib_ok = {
-        "__future__", "abc", "dataclasses", "enum", "typing", "collections", "types",
-        "collections.abc", "os", "sys", "json", "math", "time", "builtins",
+        "__future__",
+        "abc",
+        "dataclasses",
+        "enum",
+        "typing",
+        "collections",
+        "types",
+        "collections.abc",
+        "os",
+        "sys",
+        "json",
+        "math",
+        "time",
+        "builtins",
     }
     for mod in pkgutil.iter_modules(pkg.__path__):
         m = importlib.import_module(f"cloudrl.interfaces.{mod.name}")
@@ -49,6 +80,4 @@ def test_no_intra_repo_imports_in_interfaces() -> None:
                 continue
             if modname.startswith(allowed_prefixes) or modname in stdlib_ok:
                 continue
-            raise AssertionError(
-                f"{mod.name} imports disallowed module {modname!r}"
-            )
+            raise AssertionError(f"{mod.name} imports disallowed module {modname!r}")

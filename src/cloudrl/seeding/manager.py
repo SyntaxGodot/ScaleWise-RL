@@ -5,9 +5,6 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass
 
-import numpy as np
-import torch
-
 from cloudrl.seeding.numpy_seed import set_numpy_seed
 from cloudrl.seeding.torch_seed import set_torch_seed
 
@@ -50,6 +47,7 @@ class SeedManager:
             A deterministic integer seed.
         """
         import zlib
+
         # Combine base seed and component string into a 32-bit integer
         seed_str = f"{self.base_seed}_{component_name}"
         return zlib.crc32(seed_str.encode("utf-8"))

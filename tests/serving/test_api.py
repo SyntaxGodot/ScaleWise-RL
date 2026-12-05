@@ -19,13 +19,10 @@ def test_health_endpoint(client: TestClient) -> None:
 
 
 def test_predict_endpoint(client: TestClient) -> None:
-    payload = {
-        "observation": [0.5] * 11,
-        "deterministic": True
-    }
+    payload = {"observation": [0.5] * 11, "deterministic": True}
     response = client.post("/predict", json=payload)
     assert response.status_code == 200
-    
+
     data = response.json()
     assert data["action"] in [0, 1, 2]
     assert data["model_version"] == "v1.0.0"

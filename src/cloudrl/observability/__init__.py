@@ -1,11 +1,6 @@
 """Public interface for observability."""
 
-from cloudrl.observability.metrics import (
-    Counter,
-    Histogram,
-    Gauge,
-    get_registry
-)
+from cloudrl.observability.metrics import Counter, Gauge, Histogram, get_registry
 
 __all__ = [
     "Counter",

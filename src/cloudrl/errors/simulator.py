@@ -16,7 +16,7 @@ class SimulationError(CloudRLError):
         details: dict[str, Any] | None = None,
     ) -> None:
         """Initialize the error.
-        
+
         Args:
             message: The error message.
             details: Optional simulator state context.
@@ -33,7 +33,7 @@ class TopologyError(SimulationError):
         details: dict[str, Any] | None = None,
     ) -> None:
         """Initialize the error.
-        
+
         Args:
             message: The error message.
             details: Optional context.

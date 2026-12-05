@@ -5,10 +5,9 @@ Usage:
 """
 
 import argparse
-import logging
 from pathlib import Path
 
-from cloudrl.logging import configure_logging, LoggingConfig, get_logger
+from cloudrl.logging import LoggingConfig, configure_logging, get_logger
 
 logger = get_logger(__name__)
 
@@ -24,14 +23,14 @@ def download_google_trace(destination: Path) -> None:
 
 def main() -> None:
     configure_logging(LoggingConfig(level="INFO"))
-    
+
     parser = argparse.ArgumentParser(description="Download CloudRL datasets")
     parser.add_argument("--dataset", choices=["google", "azure"], required=True)
     parser.add_argument("--dest", type=str, default="data/raw", help="Destination folder")
     args = parser.parse_args()
 
     dest = Path(args.dest)
-    
+
     if args.dataset == "google":
         download_google_trace(dest / "google")
     elif args.dataset == "azure":

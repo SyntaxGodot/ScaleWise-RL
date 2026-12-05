@@ -1,7 +1,7 @@
 """Tests for retryable errors."""
 
-from cloudrl.errors.retry import RetryableError
 from cloudrl.errors.base import ErrorCode
+from cloudrl.errors.retry import RetryableError
 
 
 def test_retryable_error() -> None:

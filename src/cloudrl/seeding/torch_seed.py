@@ -17,13 +17,13 @@ def set_torch_seed(seed: int) -> None:
     """
     if seed < 0:
         raise ValueError("seed must be non-negative")
-    
+
     torch.manual_seed(seed)
-    
+
     if torch.cuda.is_available():
         torch.cuda.manual_seed(seed)
         torch.cuda.manual_seed_all(seed)
-        
+
         # Force deterministic algorithms in cuDNN
         torch.backends.cudnn.deterministic = True
         torch.backends.cudnn.benchmark = False

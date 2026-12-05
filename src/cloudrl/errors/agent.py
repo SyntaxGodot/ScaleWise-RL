@@ -16,7 +16,7 @@ class PolicyError(CloudRLError):
         details: dict[str, Any] | None = None,
     ) -> None:
         """Initialize the error.
-        
+
         Args:
             message: The error message.
             details: Optional context (e.g., tensor shapes).
@@ -33,7 +33,7 @@ class ConvergenceError(PolicyError):
         details: dict[str, Any] | None = None,
     ) -> None:
         """Initialize the error.
-        
+
         Args:
             message: The error message.
             details: Optional context (e.g., epoch number, loss value).

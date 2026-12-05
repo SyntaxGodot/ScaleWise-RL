@@ -1,6 +1,7 @@
 """Tests for parallel worker seeding."""
 
 import pytest
+
 from cloudrl.seeding.parallel import get_worker_seed
 
 

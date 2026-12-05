@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Mapping
+from collections.abc import Mapping
 
 import numpy as np
 import pytest
@@ -45,8 +45,12 @@ class TestConstraintSignal:
     def test_rejects_out_of_range_severity(self) -> None:
         with pytest.raises(ValueError):
             ConstraintSignal(
-                penalty=0.0, multipliers={}, per_constraint_cost={},
-                per_constraint_budget={}, violation=False, severity=4,
+                penalty=0.0,
+                multipliers={},
+                per_constraint_cost={},
+                per_constraint_budget={},
+                violation=False,
+                severity=4,
             )
 
 
@@ -57,8 +61,11 @@ class _DummyConstraint(ConstraintABC):
 
     def evaluate(self, per_constraint_cost: Mapping[str, float]) -> ConstraintSignal:
         return ConstraintSignal(
-            penalty=0.0, multipliers={"x": 0.0}, per_constraint_cost=dict(per_constraint_cost),
-            per_constraint_budget={}, violation=False,
+            penalty=0.0,
+            multipliers={"x": 0.0},
+            per_constraint_cost=dict(per_constraint_cost),
+            per_constraint_budget={},
+            violation=False,
         )
 
     def update(self, signal: ConstraintSignal) -> None:

@@ -16,7 +16,7 @@ class InferenceError(CloudRLError):
         details: dict[str, Any] | None = None,
     ) -> None:
         """Initialize the error.
-        
+
         Args:
             message: The error message.
             details: Optional context.
@@ -33,7 +33,7 @@ class ModelNotFoundError(InferenceError):
         details: dict[str, Any] | None = None,
     ) -> None:
         """Initialize the error.
-        
+
         Args:
             message: The error message.
             details: Optional context (e.g., requested version).

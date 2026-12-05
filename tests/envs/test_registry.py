@@ -1,6 +1,7 @@
 """Tests for the env registry."""
 
 import pytest
+
 from cloudrl.envs.registry import make_env
 
 

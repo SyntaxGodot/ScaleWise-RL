@@ -9,14 +9,14 @@ from cloudrl.envs.base import CloudEnv
 
 def make_env(env_id: str, **kwargs: Any) -> CloudEnv:
     """Factory function to create environments by name.
-    
+
     Args:
         env_id: The environment identifier (e.g., "SmallCluster-v0").
         **kwargs: Extra arguments passed to the environment constructor.
-        
+
     Returns:
         An instance of CloudEnv.
-        
+
     Raises:
         ValueError: If the env_id is unknown.
     """

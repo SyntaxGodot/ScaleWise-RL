@@ -3,19 +3,19 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Iterator
 from contextlib import contextmanager
-from typing import Iterator
 
 
 @contextmanager
 def timer() -> Iterator[dict[str, float]]:
     """Context manager to measure the execution time of a block.
-    
+
     Usage:
         with timer() as t:
             do_work()
         print(t["elapsed"])
-        
+
     Yields:
         A dictionary that will contain the key "elapsed" after exit.
     """

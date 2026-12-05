@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Iterator
+from collections.abc import Iterator
 
 import numpy as np
 import pytest
@@ -29,16 +29,20 @@ class TestTraceRecord:
     def test_rejects_negative_arrival(self) -> None:
         with pytest.raises(ValueError):
             TraceRecord(
-                arrival_time=SimTime(-1.0), duration=Seconds(1.0),
-                demand=ResourceVector(1, 1, 1), tenant_id="t",
+                arrival_time=SimTime(-1.0),
+                duration=Seconds(1.0),
+                demand=ResourceVector(1, 1, 1),
+                tenant_id="t",
                 trace_id=TraceId("x"),
             )
 
     def test_rejects_negative_duration(self) -> None:
         with pytest.raises(ValueError):
             TraceRecord(
-                arrival_time=SimTime(0.0), duration=Seconds(-1.0),
-                demand=ResourceVector(1, 1, 1), tenant_id="t",
+                arrival_time=SimTime(0.0),
+                duration=Seconds(-1.0),
+                demand=ResourceVector(1, 1, 1),
+                tenant_id="t",
                 trace_id=TraceId("x"),
             )
 

@@ -1,6 +1,6 @@
 """Tests for agent errors."""
 
-from cloudrl.errors.agent import PolicyError, ConvergenceError
+from cloudrl.errors.agent import ConvergenceError, PolicyError
 from cloudrl.errors.base import ErrorCode
 
 

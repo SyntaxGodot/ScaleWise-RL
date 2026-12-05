@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import logging
 import sys
-from typing import Any, Callable, MutableMapping
+from collections.abc import Callable, MutableMapping
+from typing import Any
 
 import structlog
 
 
 def intercept_stdlib_logging(
-    processors: list[Callable[[Any, str, MutableMapping[str, Any]], MutableMapping[str, Any]]]
+    processors: list[Callable[[Any, str, MutableMapping[str, Any]], MutableMapping[str, Any]]],
 ) -> None:
     """Route standard library log records through structlog processors.
 

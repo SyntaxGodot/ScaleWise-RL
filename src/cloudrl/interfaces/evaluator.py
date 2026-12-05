@@ -1,10 +1,9 @@
-
-
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 import numpy as np
 
@@ -13,7 +12,6 @@ from cloudrl.interfaces.agent import AgentABC
 
 @dataclass(frozen=True, slots=True)
 class EvalReport:
-
     scenario_name: str
     n_episodes: int
     mean_return: float

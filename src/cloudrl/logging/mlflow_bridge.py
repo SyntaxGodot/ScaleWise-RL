@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Mapping
+from collections.abc import Mapping
 
 
 class MLflowMetricRouter:
@@ -10,18 +10,19 @@ class MLflowMetricRouter:
 
     def __init__(self, enabled: bool = False) -> None:
         """Initialize the router.
-        
+
         Args:
             enabled: Whether MLflow logging is active.
         """
         self.enabled = enabled
         if enabled:
             import mlflow
+
             self._mlflow = mlflow
 
     def log_metrics(self, metrics: Mapping[str, float], step: int | None = None) -> None:
         """Log a dictionary of metrics to the active MLflow run.
-        
+
         Args:
             metrics: Dictionary of metric names to values.
             step: Optional step number (e.g., training episode).

@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Any, Mapping, Sequence
+from collections.abc import Mapping, Sequence
+from typing import Any
 
 import numpy as np
 import pytest
@@ -31,8 +32,11 @@ def test_predict_request_rejects_non_float32() -> None:
 
 def test_predict_response_valid() -> None:
     r = PredictResponse(
-        action=[0, 1], log_prob=None, value=0.5,
-        latency_ms=1.2, model_version="v1",
+        action=[0, 1],
+        log_prob=None,
+        value=0.5,
+        latency_ms=1.2,
+        model_version="v1",
     )
     assert r.model_version == "v1"
 
@@ -46,8 +50,11 @@ class _Svc(InferenceServiceABC):
 
     def predict(self, request: PredictRequest) -> PredictResponse:
         return PredictResponse(
-            action=0, log_prob=None, value=None,
-            latency_ms=0.1, model_version=self._v,
+            action=0,
+            log_prob=None,
+            value=None,
+            latency_ms=0.1,
+            model_version=self._v,
         )
 
     def predict_batch(self, requests: Sequence[PredictRequest]) -> Sequence[PredictResponse]:

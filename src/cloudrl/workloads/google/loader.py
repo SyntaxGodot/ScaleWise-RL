@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Iterator
+from collections.abc import Iterator
 
 from cloudrl.interfaces.workload import TraceRecord
 from cloudrl.workloads.base import WorkloadSource

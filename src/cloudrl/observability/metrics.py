@@ -4,8 +4,14 @@ from __future__ import annotations
 
 from prometheus_client import (
     CollectorRegistry,
+)
+from prometheus_client import (
     Counter as PromCounter,
+)
+from prometheus_client import (
     Gauge as PromGauge,
+)
+from prometheus_client import (
     Histogram as PromHistogram,
 )
 
@@ -49,11 +55,11 @@ class Histogram:
     """A metric that tracks the distribution of values."""
 
     def __init__(
-        self, 
-        name: str, 
-        description: str, 
+        self,
+        name: str,
+        description: str,
         buckets: tuple[float, ...] = (0.01, 0.05, 0.1, 0.5, 1.0, 5.0),
-        labels: list[str] | None = None
+        labels: list[str] | None = None,
     ) -> None:
         self._metric = PromHistogram(
             name, description, labels or [], buckets=buckets, registry=_REGISTRY

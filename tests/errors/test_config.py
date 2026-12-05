@@ -1,8 +1,7 @@
 """Tests for config errors."""
 
-import pytest
-from cloudrl.errors.config import ConfigError, ValidationError
 from cloudrl.errors.base import ErrorCode
+from cloudrl.errors.config import ConfigError, ValidationError
 
 
 def test_config_error() -> None:

@@ -7,12 +7,13 @@ without explicit threading of parameters through every function call.
 from __future__ import annotations
 
 import uuid
+from collections.abc import Mapping
 from contextvars import ContextVar
-from typing import Any, Mapping, Optional
+from typing import Any
 
-_run_id: ContextVar[Optional[str]] = ContextVar("run_id", default=None)
-_episode_id: ContextVar[Optional[int]] = ContextVar("episode_id", default=None)
-_step_id: ContextVar[Optional[int]] = ContextVar("step_id", default=None)
+_run_id: ContextVar[str | None] = ContextVar("run_id", default=None)
+_episode_id: ContextVar[int | None] = ContextVar("episode_id", default=None)
+_step_id: ContextVar[int | None] = ContextVar("step_id", default=None)
 
 
 def generate_run_id() -> str:

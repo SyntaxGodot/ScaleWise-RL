@@ -3,23 +3,25 @@
 from __future__ import annotations
 
 import logging
-import sys
-from typing import Any, MutableMapping
+from collections.abc import MutableMapping
+from datetime import UTC
+from typing import Any
 
 import structlog
 
 from cloudrl.logging.config import LogFormat, LoggingConfig
-from cloudrl.logging.filters import redact_secrets, add_context
-from cloudrl.logging.formatters import JSONFormatter, ConsoleFormatter
+from cloudrl.logging.filters import add_context, redact_secrets
+from cloudrl.logging.formatters import ConsoleFormatter, JSONFormatter
 from cloudrl.logging.handlers import create_stdout_handler
 
 
 def _add_timestamp(
     logger: logging.Logger, method_name: str, event_dict: MutableMapping[str, Any]
 ) -> MutableMapping[str, Any]:
-    from datetime import datetime, timezone
+    from datetime import datetime
+
     if "timestamp" not in event_dict:
-        event_dict["timestamp"] = datetime.now(timezone.utc).isoformat()
+        event_dict["timestamp"] = datetime.now(UTC).isoformat()
     return event_dict
 
 

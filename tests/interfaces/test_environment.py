@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from typing import Any, Mapping, SupportsFloat
+from collections.abc import Mapping
+from typing import Any, SupportsFloat
 
 import numpy as np
 import pytest
 
 from cloudrl.interfaces.environment import CloudEnvABC
-from cloudrl.interfaces.types import ActionSpaceKind, RNG
+from cloudrl.interfaces.types import RNG, ActionSpaceKind
 
 
 class _DummyEnv(CloudEnvABC):
@@ -24,7 +25,8 @@ class _DummyEnv(CloudEnvABC):
         return np.zeros(3, dtype=np.float32), {"episode_id": 0}
 
     def step(
-        self, action: int | np.ndarray  # type: ignore[type-arg]
+        self,
+        action: int | np.ndarray,  # type: ignore[type-arg]
     ) -> tuple[np.ndarray, SupportsFloat, bool, bool, Mapping[str, Any]]:  # type: ignore[type-arg]
         return np.zeros(3, dtype=np.float32), 1.0, False, False, {"cost": {"lat": 0.0}}
 

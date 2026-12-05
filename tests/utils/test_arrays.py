@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from cloudrl.utils.arrays import to_float32, ensure_shape
+from cloudrl.utils.arrays import ensure_shape, to_float32
 
 
 def test_to_float32() -> None:
