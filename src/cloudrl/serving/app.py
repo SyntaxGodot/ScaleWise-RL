@@ -79,8 +79,8 @@ def create_app() -> FastAPI:
             res = registry.agent.act(obs, deterministic=req.deterministic)
             
             elapsed_ms = (time.perf_counter() - start_time) * 1000
-            REQUEST_COUNT.inc(labels={"endpoint": "/predict", "status": "200"})
-            REQUEST_LATENCY.observe(elapsed_ms / 1000.0, labels={"endpoint": "/predict"})
+            REQUEST_COUNT.inc(endpoint="/predict", status="200")
+            REQUEST_LATENCY.observe(elapsed_ms / 1000.0, endpoint="/predict")
             
             return PredictResponse(
                 action=int(res.action),
@@ -90,7 +90,7 @@ def create_app() -> FastAPI:
                 model_version=registry.version
             )
         except Exception as e:
-            REQUEST_COUNT.inc(labels={"endpoint": "/predict", "status": "500"})
+            REQUEST_COUNT.inc(endpoint="/predict", status="500")
             raise HTTPException(status_code=500, detail=str(e))
 
     return app
