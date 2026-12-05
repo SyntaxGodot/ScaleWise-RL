@@ -40,7 +40,7 @@ class Trainer(TrainerABC):
             checkpoint_interval: How often to save a checkpoint (not implemented yet).
         """
         self.env = env
-        self.agent = agent
+        self._agent = agent
         self.total_steps = total_steps
         self.batch_size = batch_size
         self.learning_starts = learning_starts
@@ -132,8 +132,8 @@ class Trainer(TrainerABC):
 
     @property
     def agent(self) -> AgentABC:
-        return self.agent
+        return self._agent
 
     @agent.setter
     def agent(self, value: AgentABC) -> None:
-        self.agent = value
+        self._agent = value

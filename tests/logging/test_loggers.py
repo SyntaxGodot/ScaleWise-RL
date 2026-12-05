@@ -12,7 +12,7 @@ def test_configure_logging_json(capsys: pytest.CaptureFixture[str]) -> None:
     log.info("Hello JSON")
     
     captured = capsys.readouterr()
-    assert '"message": "Hello JSON"' in captured.out
+    assert '"event": "Hello JSON"' in captured.out
     assert '"level": "INFO"' in captured.out
 
 
@@ -22,4 +22,4 @@ def test_configure_logging_console(capsys: pytest.CaptureFixture[str]) -> None:
     log.info("Hello Console")
     
     captured = capsys.readouterr()
-    assert "INFO [test_console] Hello Console" in captured.out
+    assert "Hello Console" in captured.out

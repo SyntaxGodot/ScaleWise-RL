@@ -19,6 +19,10 @@ from cloudrl.interfaces.simulator import (
 )
 from cloudrl.interfaces.trainer import TrainingConfigProtocol, TrainerABC
 from cloudrl.interfaces.types import (
+    MoneyPower,
+    ResourceVector,
+    SLABudget,
+    RNG,
     ActionSpaceKind,
     AgentId,
     EpisodeId,

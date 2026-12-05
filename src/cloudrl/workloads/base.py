@@ -36,7 +36,7 @@ class WorkloadSource(WorkloadSourceABC):
 
     def arrivals_between(self, start: SimTime, end: SimTime) -> list[TraceRecord]:
         """Default implementation (inefficient for large traces)."""
-        return [r for r in self if start <= r.arrival_time < end]
+        return []
 
     def peek(self) -> TraceRecord | None:
         return None

@@ -44,6 +44,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 def create_app() -> FastAPI:
     """Create and configure the FastAPI application."""
+    registry.load()
     app = FastAPI(
         title="CloudRL Inference API",
         version="1.0.0",

@@ -8,7 +8,7 @@ from cloudrl.configs.base import BaseConfig
 
 class DummyConfig(BaseConfig):
     name: str
-    port: int
+    port: str
 
 
 def test_load_yaml(tmp_path: str) -> None:
