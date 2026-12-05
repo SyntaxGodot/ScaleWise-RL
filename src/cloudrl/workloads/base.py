@@ -5,8 +5,9 @@ from __future__ import annotations
 from collections.abc import Iterator
 
 from cloudrl.interfaces.types import SimTime, TraceId
-from cloudrl.interfaces.workload import TraceRecord as ITraceRecord
-from cloudrl.interfaces.workload import WorkloadSourceABC
+from cloudrl.interfaces.workload import TraceRecord, WorkloadSourceABC
+
+__all__ = ["TraceRecord", "WorkloadSource"]
 
 
 class WorkloadSource(WorkloadSourceABC):
@@ -24,15 +25,15 @@ class WorkloadSource(WorkloadSourceABC):
     def horizon(self) -> SimTime:
         return self._horizon
 
-    def arrivals_between(self, start: SimTime, end: SimTime) -> list[ITraceRecord]:
+    def arrivals_between(self, start: SimTime, end: SimTime) -> list[TraceRecord]:
         """Default implementation (inefficient for large traces)."""
         return []
 
-    def peek(self) -> ITraceRecord | None:
+    def peek(self) -> TraceRecord | None:
         return None
 
     def reset(self) -> None:
         pass
 
-    def __iter__(self) -> Iterator[ITraceRecord]:
+    def __iter__(self) -> Iterator[TraceRecord]:
         raise NotImplementedError
