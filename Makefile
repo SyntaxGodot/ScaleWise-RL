@@ -1,4 +1,4 @@
-.PHONY: install test lint format type-check up down build clean
+.PHONY: install test lint format type-check train serve up down build clean
 
 install:
 	uv sync
@@ -15,11 +15,17 @@ format:
 type-check:
 	uv run mypy src/
 
+train:
+	uv run python scripts/train.py --config configs/training/ppo_default.yaml
+
+serve:
+	uv run python scripts/serve.py
+
 up:
-	cd infra/compose && docker-compose up -d --build
+	docker-compose up -d --build
 
 down:
-	cd infra/compose && docker-compose down
+	docker-compose down
 
 build:
 	docker build -t cloudrl-api:latest -f infra/docker/Dockerfile.serve .
@@ -27,4 +33,3 @@ build:
 clean:
 	rm -rf .pytest_cache .mypy_cache .ruff_cache
 	find . -type d -name "__pycache__" -exec rm -rf {} +
-	find . -type d -name "*.egg-info" -exec rm -rf {} +
