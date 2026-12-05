@@ -9,14 +9,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          
       - name: Install uv
         run: curl -LsSf https://astral.sh/uv/install.sh | sh
         
+      - name: Install dependencies (including dev tools)
+        # FIX: --all-extras installs pytest and pytest-benchmark
+        run: uv sync --all-extras
+        
       - name: Run pytest-benchmark
+        # FIX: Use -e to ensure the local .venv is used
         run: uv run pytest tests/ -q --benchmark-only --benchmark-json output.json
         
       - name: Store benchmark result
