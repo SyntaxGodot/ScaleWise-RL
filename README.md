@@ -1,48 +1,71 @@
 <div align="center">
   <h1>☁️ ScaleWise-RL</h1>
-  <p><strong>Constrained & Multi-Agent Reinforcement Learning for Cloud Autoscaling</strong></p>
+  <p><strong>Constrained &amp; Multi-Agent Reinforcement Learning for Cloud Autoscaling</strong></p>
+  <p><em>Proactively minimize cloud cost and energy consumption while mathematically enforcing strict SLA guarantees.</em></p>
 
   <p>
     <a href="https://github.com/SyntaxGodot/ScaleWise-RL/actions/workflows/ci.yml"><img src="https://github.com/SyntaxGodot/ScaleWise-RL/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+    <a href="https://github.com/SyntaxGodot/ScaleWise-RL/actions/workflows/security.yml"><img src="https://github.com/SyntaxGodot/ScaleWise-RL/actions/workflows/security.yml/badge.svg" alt="Security"></a>
+    <a href="https://github.com/SyntaxGodot/ScaleWise-RL/actions/workflows/docs.yml"><img src="https://github.com/SyntaxGodot/ScaleWise-RL/actions/workflows/docs.yml/badge.svg" alt="Docs"></a>
     <a href="https://codecov.io/gh/SyntaxGodot/ScaleWise-RL"><img src="https://codecov.io/gh/SyntaxGodot/ScaleWise-RL/branch/main/graph/badge.svg" alt="Coverage"></a>
     <a href="https://github.com/SyntaxGodot/ScaleWise-RL/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License"></a>
     <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.11%2B-blue" alt="Python 3.11+"></a>
     <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Ruff"></a>
     <a href="https://mypy-lang.blogspot.com/"><img src="https://img.shields.io/badge/mypy-strict-blue" alt="mypy strict"></a>
   </p>
+
+  <p>
+    <a href="#-overview">Overview</a> •
+    <a href="#-architecture">Architecture</a> •
+    <a href="#-quickstart">Quickstart</a> •
+    <a href="#-docker-stack">Docker</a> •
+    <a href="#-project-structure">Structure</a> •
+    <a href="#-contributing">Contributing</a>
+  </p>
 </div>
 
 ---
 
-**🌍 Read this README in your language:** 
-[🇫🇷 Français](#-français) · [🇪🇸 Español](#-español) · [🇩🇪 Deutsch](#-deutsch) · [🇨🇳 中文](#-中文) · [🇯🇵 日本語](#-日本語) · [🇷🇺 Русский](#-русский)
+**🌍 Translations:**
+[🇫🇷 Français](#fr) · [🇪🇸 Español](#es) · [🇩🇪 Deutsch](#de) · [🇨🇳 中文](#zh) · [🇯🇵 日本語](#ja) · [🇷🇺 Русский](#ru)
 
 ---
 
-## 🇬🇧 English
+## 📖 Overview
 
-**ScaleWise-RL** is a production-grade, open-source Reinforcement Learning platform designed for **autoscaling, job scheduling, and resource allocation** in cloud clusters and 5G networks. Traditional autoscalers rely on static thresholds and react *after* latency has already degraded. ScaleWise-RL uses **Constrained Reinforcement Learning (CRL)** to proactively optimize for cost and energy while mathematically guaranteeing SLA constraints (e.g., p95 latency < 200ms).
+**ScaleWise-RL** (`cloudrl`) is a production-grade, open-source Reinforcement Learning platform built for **cloud autoscaling, job scheduling, and resource allocation** in cloud clusters and 5G networks.
 
-### 📖 Overview
+Traditional threshold-based autoscalers react *after* latency has already degraded. ScaleWise-RL formulates autoscaling as a **Constrained Markov Decision Process (CMDP)** to proactively optimize cost and energy while keeping SLA violations (e.g., p95 latency &lt; 200 ms, availability &ge; 99.9%) within budget.
 
-- 🧠 **Constrained RL**: Built-in Lagrangian multipliers and shielding to enforce strict SLAs.
-- 🏗️ **Hexagonal Architecture**: Strict separation of interfaces, domains, and infrastructure.
-- 📊 **Realistic Simulator**: Discrete-event simulation including DVFS power models, queueing latency, and 5G network slicing.
-- 📦 **Real Workloads**: Native loaders for Google Cluster Trace and Azure Public Dataset.
-- 🚀 **Production Serving**: High-throughput FastAPI inference with Prometheus metrics.
-- 🧪 **100% Tested**: Fully typed (`mypy --strict`) with >89% test coverage.
+| Capability | Traditional Threshold Autoscaler | ScaleWise-RL (Constrained RL) |
+|---|---|---|
+| **Decision Timing** | Reactive (scales after CPU/latency spikes) | Proactive (learns traffic patterns &amp; dynamics) |
+| **SLA Guarantees** | Best-effort static thresholds | Dynamic Lagrangian penalty ($\lambda$) enforcement |
+| **Cost &amp; Energy** | Coarse rules | Jointly optimizes server cost &amp; DVFS power |
+| **Architecture** | Tightly coupled scripts | Hexagonal Ports &amp; Adapters (`cloudrl.interfaces`) |
 
-### 🏗️ Architecture
+### ✨ Key Features
 
-ScaleWise-RL is built on a **Hexagonal (Ports and Adapters) Architecture**. Core business logic is completely decoupled from external frameworks, databases, and hardware.
+- **Constrained RL**: Lagrangian multiplier updates (`LagrangianConstraint`) to enforce strict SLA budgets.
+- **Hexagonal Architecture**: Clean separation between contract ports (`cloudrl.interfaces`), domain adapters, and serving/training services.
+- **Discrete-Time Cluster Simulator**: Models server scaling, utilization, DVFS power consumption, and SLA violation tracking.
+- **Real &amp; Synthetic Workloads**: Loaders for Google Cluster Trace alongside Poisson and diurnal synthetic workload generators.
+- **Production Inference API**: FastAPI serving layer with Prometheus metrics (`/predict`, `/health`) and Docker Compose stack (Postgres, Redis, MLflow).
+- **Strict Engineering Quality**: 100% `mypy --strict` typed, formatted and linted with `ruff`, and verified with `pytest`.
+
+---
+
+## 🏗️ Architecture
+
+ScaleWise-RL is structured around a **Hexagonal (Ports and Adapters) Architecture**, keeping core domain logic decoupled from frameworks, storage, and infrastructure.
 
 ```mermaid
 graph TD
     subgraph "Application Layer (Services)"
         TRN[Training Loop]
         EVAL[Evaluation]
-        SRV[Serving API]
-        DASH[React Dashboard]
+        SRV[FastAPI Serving]
+        DASH[Dashboard]
     end
 
     subgraph "Domain Layer (Adapters)"
@@ -50,7 +73,7 @@ graph TD
         ENV[Gym Environments]
         AGT[DQN / PPO Agents]
         CST[Lagrangian Constraints]
-        WL[Trace Loaders]
+        WL[Workload Loaders]
     end
 
     subgraph "Contract Layer (Ports)"
@@ -68,7 +91,7 @@ graph TD
     TRN --> IFACE
     EVAL --> IFACE
     SRV --> IFACE
-    
+
     SIM -.-> IFACE
     ENV -.-> IFACE
     AGT -.-> IFACE
@@ -83,9 +106,7 @@ graph TD
     SRV --> DASH
 ```
 
-### 🔄 Data Flow
-
-Here is how a single step of training or inference flows through the system:
+### 🔄 Training &amp; Inference Data Flow
 
 ```mermaid
 sequenceDiagram
@@ -103,349 +124,229 @@ sequenceDiagram
 
     loop Every Step
         T->>A: act(observation)
-        A-->>T: Action (e.g., Scale Up)
-        
+        A-->>T: Action (Scale Down / No-op / Scale Up)
+
         T->>E: step(action)
         E->>S: step(action)
         S-->>E: Updated State + Power + Latency
         E-->>T: Observation, Reward, Cost
-        
+
         T->>C: evaluate(cost)
         C-->>T: Penalty (Lambda)
-        
+
         T->>A: update(batch)
         Note over A: Agent updates weights<br/>using modified reward (R - λC)
     end
 ```
 
-### 🚀 Quickstart
+---
 
-ScaleWise-RL uses [`uv`](https://github.com/astral-sh/uv) for blazing-fast dependency management.
+## 🚀 Quickstart
+
+ScaleWise-RL uses [`uv`](https://docs.astral.sh/uv/) for fast, reproducible Python dependency management.
+
+### 1. Clone &amp; Install
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
 cd ScaleWise-RL
+uv sync --all-extras
+```
 
-# 2. Install dependencies
-uv sync
+### 2. Run Quality Checks &amp; Tests
 
-# 3. Run the tests
+```bash
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy src/
 uv run pytest tests/ -q
+```
 
-# 4. Train an agent (PPO)
-uv run python scripts/train.py --config configs/training/ppo_default.yaml
+### 3. Train an Agent
 
-# 5. Serve the model via FastAPI
+```bash
+uv run python scripts/train.py --config configs/tranining/ppo_default.yaml --agent ppo
+```
+
+### 4. Serve Predictions via FastAPI
+
+```bash
 uv run python scripts/serve.py
 ```
 
-Query the API:
+Send a sample prediction request:
+
 ```bash
 curl -X POST http://localhost:8000/predict \
   -H "Content-Type: application/json" \
   -d '{"observation": [0.5, 0.5, 0.5, 1.0, 1.0, 1.0, 0.0]}'
 ```
 
-### 📂 Project Structure
+---
+
+## 🐳 Docker Stack
+
+Spin up the full local stack (PostgreSQL, Redis, MLflow, and the FastAPI serving API):
+
+```bash
+docker compose -f docker-compose.yml up -d --build
+```
+
+| Service | Port | Description |
+|---|---|---|
+| `api` | `8000` | FastAPI inference service (`infra/docker/Dockerfile.serve`) |
+| `mlflow` | `5000` | MLflow tracking server |
+| `postgres` | `5432` | PostgreSQL 15 backend store |
+| `redis` | `6379` | Redis 7 cache/state store |
+
+---
+
+## 📂 Project Structure
 
 ```text
 ScaleWise-RL/
 ├── .github/                 # CI/CD workflows, issue templates, CODEOWNERS
-├── configs/                 # YAML configurations for envs, agents, training
-├── infra/                   # Docker, Helm, Terraform, Prometheus configs
-├── notebooks/               # Jupyter notebooks for EDA and analysis
+├── configs/                 # YAML configurations for agents & training
+├── docs/                    # MkDocs Material documentation source
+├── infra/                   # Dockerfiles, Helm charts, Prometheus, Compose
+├── notebooks/               # Jupyter notebooks for trace exploration
+├── scripts/                 # CLI entrypoints (train, serve, download_traces)
 ├── src/cloudrl/             # Main Python package
-│   ├── interfaces/          # (Ports) Abstract Base Classes
-│   ├── simulator/           # (Adapter) Physics and topology
-│   ├── envs/                # (Adapter) Gymnasium wrappers
-│   ├── agents/              # (Adapter) DQN, PPO, SAC
-│   ├── constraints/         # (Adapter) Lagrangian safety
-│   ├── training/            # (Service) Training loops
-│   ├── serving/             # (Service) FastAPI backend
-│   ├── logging/             # (Platform) Structured logging
-│   └── ...                  # (Platform) Errors, seeding, utils
-├── tests/                   # Unit, integration, and performance tests
-├── pyproject.toml           # Dependencies and tool configs
-└── README.md
+│   ├── interfaces/          # (Ports) Abstract Base Classes & domain types
+│   ├── simulator/           # (Adapter) Cluster state, engine & power model
+│   ├── envs/                # (Adapter) Gymnasium-style environments
+│   ├── agents/              # (Adapter) DQN & PPO agents
+│   ├── constraints/         # (Adapter) Lagrangian SLA constraints
+│   ├── workloads/           # (Adapter) Google trace & synthetic workloads
+│   ├── training/            # (Service) Replay buffer & training loop
+│   ├── serving/             # (Service) FastAPI app & schemas
+│   ├── logging/             # (Platform) Structured logging & MLflow bridge
+│   └── observability/       # (Platform) Prometheus metrics
+├── tests/                   # Unit & integration tests
+├── docker-compose.yml       # Local multi-service stack
+├── mkdocs.yml               # Documentation configuration
+└── pyproject.toml           # Dependencies, Ruff, Mypy, and Pytest config
 ```
-
-### 🛠️ Technology Stack
-
-| Category | Technology |
-|----------|------------|
-| **Core** | Python 3.11, PyTorch 2.1 |
-| **RL/Simulation** | Custom DQN/PPO, SimPy (discrete event) |
-| **Data** | Pandas, Parquet, Google/Azure Traces |
-| **Serving** | FastAPI, Uvicorn, Pydantic v2 |
-| **Observability** | Prometheus, Grafana, OpenTelemetry |
-| **Infrastructure** | Docker, Docker Compose, GitHub Actions |
-| **Quality** | pytest, mypy (strict), ruff, pre-commit |
-
-### 🤝 Contributing
-
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details on our code of conduct, and the process for submitting pull requests.
 
 ---
 
+## 🛠️ Technology Stack
+
+| Category | Technology |
+|---|---|
+| **Core** | Python 3.11+, PyTorch 2.1+, NumPy |
+| **Configuration** | Pydantic v2, PyYAML |
+| **Serving** | FastAPI, Uvicorn, HTTPX |
+| **Observability** | Prometheus Client, Structlog, MLflow |
+| **Infrastructure** | Docker, Docker Compose, Helm, GitHub Actions |
+| **Quality &amp; Docs** | `uv`, `pytest`, `mypy --strict`, `ruff`, MkDocs Material |
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please read the [Contributing Guide](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) before opening a pull request.
+
+---
+
+<a id="fr"></a>
 <details>
 <summary><b>🇫🇷 Français (Cliquez pour lire)</b></summary>
 <br>
 
-**ScaleWise-RL** est une plateforme d'Apprentissage par Renforcement (RL) open-source de qualité industrielle pour l'autoscaling, l'ordonnancement des tâches et l'allocation de ressources dans les clusters cloud et les réseaux 5G. Elle utilise le **RL Contraint** pour minimiser les coûts et l'énergie tout en garantissant strictement les SLA (par exemple, latence p95 < 200ms).
-
-### 🏗️ Architecture
-
-```mermaid
-graph TD
-    subgraph "Couche Application"
-        TRN[Boucle d'entraînement]
-        SRV[API de serving]
-    end
-    subgraph "Couche Domaine"
-        SIM[Simulateur]
-        ENV[Environnements]
-        AGT[Agents DQN / PPO]
-    end
-    subgraph "Couche Contrat"
-        IFACE[cloudrl.interfaces]
-    end
-    
-    TRN --> IFACE
-    SRV --> IFACE
-    SIM -.-> IFACE
-    ENV -.-> IFACE
-    AGT -.-> IFACE
-```
-
-### 🚀 Démarrage rapide
+**ScaleWise-RL** est une plateforme d'Apprentissage par Renforcement (RL) open-source pour l'autoscaling, l'ordonnancement des tâches et l'allocation de ressources dans les clusters cloud et les réseaux 5G. Elle utilise le **RL Contraint** pour minimiser les coûts et l'énergie tout en garantissant strictement les SLA (latence p95 &lt; 200 ms).
 
 ```bash
 git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
 cd ScaleWise-RL
-uv sync
+uv sync --all-extras
 uv run pytest tests/ -q
-uv run python scripts/train.py --config configs/training/ppo_default.yaml
+uv run python scripts/train.py --config configs/tranining/ppo_default.yaml --agent ppo
 ```
 
 </details>
 
----
-
+<a id="es"></a>
 <details>
 <summary><b>🇪🇸 Español (Haga clic para leer)</b></summary>
 <br>
 
-**ScaleWise-RL** es una plataforma de Aprendizaje por Refuerzo (RL) de código abierto y nivel de producción para el autoescalado, la programación de trabajos y la asignación de recursos en clústeres en la nube y redes 5G. Utiliza **RL Restringido** para minimizar el coste y la energía mientras garantiza estrictamente los SLA (por ejemplo, latencia p95 < 200ms).
-
-### 🏗️ Arquitectura
-
-```mermaid
-graph TD
-    subgraph "Capa de Aplicación"
-        TRN[Bucle de Entrenamiento]
-        SRV[API de Servicio]
-    end
-    subgraph "Capa de Dominio"
-        SIM[Simulador]
-        ENV[Entornos]
-        AGT[Agentes DQN / PPO]
-    end
-    subgraph "Capa de Contrato"
-        IFACE[cloudrl.interfaces]
-    end
-    
-    TRN --> IFACE
-    SRV --> IFACE
-    SIM -.-> IFACE
-    ENV -.-> IFACE
-    AGT -.-> IFACE
-```
-
-### 🚀 Inicio Rápido
+**ScaleWise-RL** es una plataforma de Aprendizaje por Refuerzo (RL) de código abierto para el autoescalado, la programación de trabajos y la asignación de recursos en clústeres en la nube y redes 5G. Utiliza **RL Restringido** para minimizar el coste y la energía garantizando estrictamente los SLA (latencia p95 &lt; 200 ms).
 
 ```bash
 git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
 cd ScaleWise-RL
-uv sync
+uv sync --all-extras
 uv run pytest tests/ -q
-uv run python scripts/train.py --config configs/training/ppo_default.yaml
+uv run python scripts/train.py --config configs/tranining/ppo_default.yaml --agent ppo
 ```
 
 </details>
 
----
-
+<a id="de"></a>
 <details>
 <summary><b>🇩🇪 Deutsch (Klicken zum Lesen)</b></summary>
 <br>
 
-**ScaleWise-RL** ist eine produktionsreife Open-Source-Plattform für Bestärkendes Lernen (RL) für Autoscaling, Job-Scheduling und Ressourcenzuweisung in Cloud-Clustern und 5G-Netzen. Es verwendet **Constraint-basiertes RL**, um Kosten und Energie zu minimieren und gleichzeitig SLAs (z. B. p95-Latenz < 200ms) streng zu garantieren.
-
-### 🏗️ Architektur
-
-```mermaid
-graph TD
-    subgraph "Anwendungsschicht"
-        TRN[Trainingsschleife]
-        SRV[Serving-API]
-    end
-    subgraph "Domänenschicht"
-        SIM[Simulator]
-        ENV[Umgebungen]
-        AGT[DQN / PPO Agenten]
-    end
-    subgraph "Vertragsschicht"
-        IFACE[cloudrl.interfaces]
-    end
-    
-    TRN --> IFACE
-    SRV --> IFACE
-    SIM -.-> IFACE
-    ENV -.-> IFACE
-    AGT -.-> IFACE
-```
-
-### 🚀 Schnellstart
+**ScaleWise-RL** ist eine Open-Source-Plattform für Bestärkendes Lernen (RL) für Autoscaling, Job-Scheduling und Ressourcenzuweisung in Cloud-Clustern und 5G-Netzen. Sie nutzt **Constraint-basiertes RL**, um Kosten und Energie zu minimieren und gleichzeitig SLAs (p95-Latenz &lt; 200 ms) einzuhalten.
 
 ```bash
 git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
 cd ScaleWise-RL
-uv sync
+uv sync --all-extras
 uv run pytest tests/ -q
-uv run python scripts/train.py --config configs/training/ppo_default.yaml
+uv run python scripts/train.py --config configs/tranining/ppo_default.yaml --agent ppo
 ```
 
 </details>
 
----
-
+<a id="zh"></a>
 <details>
 <summary><b>🇨🇳 中文 (点击阅读)</b></summary>
 <br>
 
-**ScaleWise-RL** 是一个生产级的开源强化学习 (RL) 平台，用于云集群和 5G 网络中的自动扩缩容、作业调度和资源分配。它使用**约束强化学习**来最小化成本和能耗，同时严格保证 SLA（例如，p95 延迟 < 200ms）。
-
-### 🏗️ 架构
-
-```mermaid
-graph TD
-    subgraph "应用层"
-        TRN[训练循环]
-        SRV[服务 API]
-    end
-    subgraph "领域层"
-        SIM[模拟器]
-        ENV[环境]
-        AGT[DQN / PPO 智能体]
-    end
-    subgraph "契约层"
-        IFACE[cloudrl.interfaces]
-    end
-    
-    TRN --> IFACE
-    SRV --> IFACE
-    SIM -.-> IFACE
-    ENV -.-> IFACE
-    AGT -.-> IFACE
-```
-
-### 🚀 快速开始
+**ScaleWise-RL** 是一个开源强化学习 (RL) 平台，用于云集群和 5G 网络中的自动扩缩容、作业调度和资源分配。它使用**约束强化学习**在严格保证 SLA（如 p95 延迟 &lt; 200 ms）的同时最小化成本和能耗。
 
 ```bash
 git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
 cd ScaleWise-RL
-uv sync
+uv sync --all-extras
 uv run pytest tests/ -q
-uv run python scripts/train.py --config configs/training/ppo_default.yaml
+uv run python scripts/train.py --config configs/tranining/ppo_default.yaml --agent ppo
 ```
 
 </details>
 
----
-
+<a id="ja"></a>
 <details>
 <summary><b>🇯🇵 日本語 (クリックして読む)</b></summary>
 <br>
 
-**ScaleWise-RL** は、クラウドクラスターおよび 5G ネットワークにおけるオートスケーリング、ジョブスケジューリング、リソース割り当てのための、実運用グレードのオープンソース強化学習 (RL) プラットフォームです。**制約付き RL** を使用して、SLA (例: p95 レイテンシ < 200ms) を厳密に保証しながら、コストとエネルギーを最小限に抑えます。
-
-### 🏗️ アーキテクチャ
-
-```mermaid
-graph TD
-    subgraph "アプリケーション層"
-        TRN[トレーニングループ]
-        SRV[サービング API]
-    end
-    subgraph "ドメイン層"
-        SIM[シミュレーター]
-        ENV[環境]
-        AGT[DQN / PPO エージェント]
-    end
-    subgraph "契約層"
-        IFACE[cloudrl.interfaces]
-    end
-    
-    TRN --> IFACE
-    SRV --> IFACE
-    SIM -.-> IFACE
-    ENV -.-> IFACE
-    AGT -.-> IFACE
-```
-
-### 🚀 クイックスタート
+**ScaleWise-RL** は、クラウドクラスターおよび 5G ネットワークにおけるオートスケーリング、ジョブスケジューリング、リソース割り当てのためのオープンソース強化学習 (RL) プラットフォームです。**制約付き RL** により SLA（p95 レイテンシ &lt; 200 ms）を保証しながらコストと電力を最小化します。
 
 ```bash
 git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
 cd ScaleWise-RL
-uv sync
+uv sync --all-extras
 uv run pytest tests/ -q
-uv run python scripts/train.py --config configs/training/ppo_default.yaml
+uv run python scripts/train.py --config configs/tranining/ppo_default.yaml --agent ppo
 ```
 
 </details>
 
----
-
+<a id="ru"></a>
 <details>
 <summary><b>🇷🇺 Русский (Нажмите, чтобы прочитать)</b></summary>
 <br>
 
-**ScaleWise-RL** — это готовая к производству платформа обучения с подкреплением (RL) с открытым исходным кодом, предназначенная для автоматического масштабирования, планирования заданий и распределения ресурсов в облачных кластерах и сетях 5G. Она использует **RL с ограничениями** для минимизации затрат и энергии при строгом соблюдении SLA (например, задержка p95 < 200 мс).
-
-### 🏗️ Архитектура
-
-```mermaid
-graph TD
-    subgraph "Уровень приложений"
-        TRN[Цикл обучения]
-        SRV[API обслуживания]
-    end
-    subgraph "Уровень домена"
-        SIM[Симулятор]
-        ENV[Среды]
-        AGT[Агенты DQN / PPO]
-    end
-    subgraph "Уровень контрактов"
-        IFACE[cloudrl.interfaces]
-    end
-    
-    TRN --> IFACE
-    SRV --> IFACE
-    SIM -.-> IFACE
-    ENV -.-> IFACE
-    AGT -.-> IFACE
-```
-
-### 🚀 Быстрый старт
+**ScaleWise-RL** — это платформа обучения с подкреплением (RL) с открытым исходным кодом для автоматического масштабирования, планирования задач и распределения ресурсов в облачных кластерах и сетях 5G. Она использует **RL с ограничениями** для минимизации затрат и энергии при строгом соблюдении SLA (задержка p95 &lt; 200 мс).
 
 ```bash
 git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
 cd ScaleWise-RL
-uv sync
+uv sync --all-extras
 uv run pytest tests/ -q
-uv run python scripts/train.py --config configs/training/ppo_default.yaml
+uv run python scripts/train.py --config configs/tranining/ppo_default.yaml --agent ppo
 ```
 
 </details>
@@ -454,8 +355,8 @@ uv run python scripts/train.py --config configs/training/ppo_default.yaml
 
 ## 📄 License
 
-Distributed under the Apache 2.0 License. See `LICENSE` for more information.
+Distributed under the Apache 2.0 License. See [LICENSE](LICENSE) for more information.
 
 <div align="center">
-  <i>Built with ❤️ for the Open Source Cloud & ML Community.</i>
+  <sub>Built with ❤️ for the Open Source Cloud &amp; ML Community.</sub>
 </div>
