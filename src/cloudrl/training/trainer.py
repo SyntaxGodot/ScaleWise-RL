@@ -74,9 +74,9 @@ class Trainer(TrainerABC):
         for step in range(self.total_steps):
             # 1. Select Action (Random for first `learning_starts` steps)
             if step < self.learning_starts:
-                action = self.env.action_space_kind().value  # Dummy random action
+                action_str = self.env.action_space_kind().value  # noqa: F841
                 # Note: In a real impl, use env.action_space.sample()
-                action = np.random.randint(0, 3)
+                action = int(np.random.randint(0, 3))
                 res = type("Act", (), {"action": action})()
             else:
                 res = self.agent.act(obs, deterministic=False)
@@ -84,11 +84,11 @@ class Trainer(TrainerABC):
             # 2. Step Environment
             next_obs, reward, terminated, truncated, info = self.env.step(res.action)
             done = terminated or truncated
-            episode_return += reward
+            episode_return += float(reward)
             
             # 3. Store in Buffer (Off-policy only)
             if self._is_off_policy and self.buffer is not None:
-                self.buffer.add(obs, res.action, reward, next_obs, done)
+                self.buffer.add(obs, int(res.action), float(reward), next_obs, done)
                 
             obs = next_obs
             

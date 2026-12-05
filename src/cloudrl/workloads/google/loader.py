@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import Iterator
 from cloudrl.interfaces.types import SimTime
-from cloudrl.workloads.base import TraceRecord, WorkloadSource
+from cloudrl.interfaces.workload import TraceRecord
+from cloudrl.workloads.base import WorkloadSource
 
 
 class GoogleTraceLoader(WorkloadSource):

@@ -53,7 +53,7 @@ def get_context() -> Mapping[str, Any]:
     Returns:
         A mapping of active context keys to their values.
     """
-    ctx = {}
+    ctx: dict[str, Any] = {}
     if (r := _run_id.get()) is not None:
         ctx["run_id"] = r
     if (e := _episode_id.get()) is not None:

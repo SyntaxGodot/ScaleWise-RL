@@ -6,7 +6,8 @@ import numpy as np
 from typing import Iterator
 
 from cloudrl.interfaces.types import ResourceVector, SimTime
-from cloudrl.workloads.base import TraceRecord, WorkloadSource
+from cloudrl.interfaces.workload import TraceRecord
+from cloudrl.workloads.base import WorkloadSource
 
 
 class DiurnalWorkload(WorkloadSource):

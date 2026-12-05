@@ -81,8 +81,8 @@ class CloudEnv(CloudEnvABC):
         info = {
             "step": self._current_step,
             "cost": cost,
-            "p95_latency": result.sla.get("p95_latency", 0.0),
-            "availability": result.sla.get("availability", 1.0),
+            SLAKind.P95_LATENCY: result.sla.get(SLAKind.P95_LATENCY, 0.0),
+            SLAKind.AVAILABILITY: result.sla.get(SLAKind.AVAILABILITY, 1.0),
         }
         
         return self._get_obs(), float(reward), terminated, truncated, info

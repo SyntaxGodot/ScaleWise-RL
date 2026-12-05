@@ -5,8 +5,9 @@ from __future__ import annotations
 import numpy as np
 import numpy.typing as npt
 
+from cloudrl.interfaces.simulator import ClusterState as IClusterState
 from cloudrl.interfaces.simulator import SimulatorABC, SimulatorStepResult
-from cloudrl.interfaces.types import MoneyPower, SimTime, SLABudget
+from cloudrl.interfaces.types import MoneyPower, SLAKind, SLABudget, SimTime
 from cloudrl.simulator.state import ClusterState
 from cloudrl.simulator.power import calculate_power
 
@@ -21,10 +22,10 @@ class Simulator(SimulatorABC):
         self.state = ClusterState.initial(num_servers)
         self._action_spec = {"kind": "discrete", "shape": ()} # Simple scalar action for now
 
-    def reset(self) -> ClusterState:
+    def reset(self) -> IClusterState:
         """Reset the simulator to time 0."""
         self.state = ClusterState.initial(self.num_servers)
-        return self.state
+        return self.state.to_interface()
 
     def step(self, action: npt.NDArray[np.generic]) -> SimulatorStepResult:
         """Advance the simulation by one step.
@@ -73,9 +74,9 @@ class Simulator(SimulatorABC):
         self.state.time = SimTime(self.state.time + 3600.0) # 1 hour step
         
         return SimulatorStepResult(
-            state=self.state,
+            state=self.state.to_interface(),
             cost=MoneyPower(cost_usd=total_cost, energy_wh=energy_wh),
-            sla={"p95_latency": p95_latency, "availability": availability},
+            sla={SLAKind.P95_LATENCY: p95_latency, SLAKind.AVAILABILITY: availability},
             violations=violations,
             done=self.state.time >= 86400.0, # End after 24 hours
             info={}
@@ -86,6 +87,10 @@ class Simulator(SimulatorABC):
 
     def observation_spec(self) -> dict[str, object]:
         return {"shape": (self.num_servers * 2 + 1,)}
+
+    def to_interface(self) -> IClusterState:  # noqa: D401
+        """Adapter stub; state conversion lives in state.py."""
+        raise NotImplementedError
 
     @property
     def horizon(self) -> int:
