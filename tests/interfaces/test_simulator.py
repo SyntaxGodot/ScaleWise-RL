@@ -10,21 +10,21 @@ from cloudrl.interfaces.simulator import (
     SimulatorABC,
     SimulatorStepResult,
 )
-from cloudrl.interfaces.types import MoneyPower, RNG, SLABudget, SimTime
+from cloudrl.interfaces.types import MoneyPower, SimTime, SLABudget
 
 
 def _state(**overrides: object) -> ClusterState:
     n = 2
-    defaults = dict(
-        time=SimTime(0.0),
-        utilization=np.zeros((n, 3), dtype=np.float32),
-        queue_depth=np.zeros(n, dtype=np.int32),
-        throughput_rps=np.zeros(n, dtype=np.float32),
-        p95_latency_ms=10.0,
-        availability=1.0,
-        active_nodes=np.ones(n, dtype=np.bool_),
-        price=MoneyPower(cost_usd=0.0, energy_wh=0.0),
-    )
+    defaults = {
+        "time": SimTime(0.0),
+        "utilization": np.zeros((n, 3), dtype=np.float32),
+        "queue_depth": np.zeros(n, dtype=np.int32),
+        "throughput_rps": np.zeros(n, dtype=np.float32),
+        "p95_latency_ms": 10.0,
+        "availability": 1.0,
+        "active_nodes": np.ones(n, dtype=np.bool_),
+        "price": MoneyPower(cost_usd=0.0, energy_wh=0.0),
+    }
     defaults.update(overrides)
     return ClusterState(**defaults)  # type: ignore[arg-type]
 

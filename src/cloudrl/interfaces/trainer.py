@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Any, Mapping, Protocol, runtime_checkable
+from typing import Protocol, runtime_checkable
 
 from cloudrl.interfaces.agent import AgentABC, UpdateStats
 
@@ -69,7 +70,7 @@ class TrainerABC(ABC):
     def agent(self) -> AgentABC:
         """The (primary) agent being trained."""
 
-    def teardown(self) -> None:
+    def teardown(self) -> None:  # noqa: B027
         """Release resources. Default is a no-op."""
 
     def metrics(self) -> Mapping[str, float]:

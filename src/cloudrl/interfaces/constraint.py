@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from dataclasses import dataclass, field
-from typing import Mapping
+from collections.abc import Mapping
+from dataclasses import dataclass
 
 import numpy as np
 
@@ -81,5 +81,5 @@ class ConstraintABC(ABC):
     def multipliers(self) -> Mapping[str, float]:
         """Current multipliers (for logging)."""
 
-    def reset(self) -> None:
+    def reset(self) -> None:  # noqa: B027
         """Reset episode-scoped state (e.g. episode cost accumulators)."""

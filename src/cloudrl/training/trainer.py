@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import logging
-from typing import Any
 
 import numpy as np
 
@@ -29,7 +28,7 @@ class Trainer(TrainerABC):
         checkpoint_interval: int = 500,
     ) -> None:
         """Initialize the trainer.
-        
+
         Args:
             env: The environment.
             agent: The RL agent.
@@ -46,9 +45,9 @@ class Trainer(TrainerABC):
         self.learning_starts = learning_starts
         self.update_freq = update_freq
         self.checkpoint_interval = checkpoint_interval
-        
+
         self._is_off_policy = "dqn" in str(agent.agent_id).lower()
-        
+
         # If off-policy (DQN), use a replay buffer
         self.buffer = None
         if self._is_off_policy:
@@ -66,11 +65,11 @@ class Trainer(TrainerABC):
     def run(self) -> TrainResult:
         """Run the full training loop."""
         self.setup()
-        
+
         obs, info = self.env.reset()
         episode_return = 0.0
         best_return = -float("inf")
-        
+
         for step in range(self.total_steps):
             # 1. Select Action (Random for first `learning_starts` steps)
             if step < self.learning_starts:
@@ -80,26 +79,31 @@ class Trainer(TrainerABC):
                 res = type("Act", (), {"action": action})()
             else:
                 res = self.agent.act(obs, deterministic=False)
-                
+
             # 2. Step Environment
             next_obs, reward, terminated, truncated, info = self.env.step(res.action)
             done = terminated or truncated
             episode_return += float(reward)
-            
+
             # 3. Store in Buffer (Off-policy only)
             if self._is_off_policy and self.buffer is not None:
                 self.buffer.add(obs, int(res.action), float(reward), next_obs, done)
-                
+
             obs = next_obs
-            
+
             # 4. Update Agent
-            if step >= self.learning_starts and step % self.update_freq == 0:
-                if self._is_off_policy and self.buffer is not None and len(self.buffer) >= self.batch_size:
-                    batch = self.buffer.sample(self.batch_size)
-                    stats = self.agent.update(batch)
-                    if step % 100 == 0:
-                        logger.info(f"Step {step} | Update Loss: {stats.value_loss:.4f}")
-            
+            if (
+                step >= self.learning_starts
+                and step % self.update_freq == 0
+                and self._is_off_policy
+                and self.buffer is not None
+                and len(self.buffer) >= self.batch_size
+            ):
+                batch = self.buffer.sample(self.batch_size)
+                stats = self.agent.update(batch)
+                if step % 100 == 0:
+                    logger.info(f"Step {step} | Update Loss: {stats.value_loss:.4f}")
+
             # 5. Handle Episode End
             if done:
                 self.episode_count += 1
@@ -107,7 +111,7 @@ class Trainer(TrainerABC):
                 logger.info(f"Episode {self.episode_count} finished | Return: {episode_return:.2f}")
                 obs, info = self.env.reset()
                 episode_return = 0.0
-                
+
             self.global_step += 1
 
         return TrainResult(

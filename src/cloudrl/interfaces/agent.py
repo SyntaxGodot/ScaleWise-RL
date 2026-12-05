@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Any, Mapping
+from typing import Any
 
 import numpy as np
 import numpy.typing as npt
@@ -107,11 +108,11 @@ class AgentABC(ABC):
         """Restore state produced by :meth:`state_dict`."""
 
     @abstractmethod
-    def to(self, device: torch.device | str) -> "AgentABC":
+    def to(self, device: torch.device | str) -> AgentABC:
         """Move all tensors to ``device`` and return ``self`` for chaining."""
 
-    def train(self) -> None:
+    def train(self) -> None:  # noqa: B027
         """Put the underlying modules in training mode. Default is a no-op."""
 
-    def eval(self) -> None:
+    def eval(self) -> None:  # noqa: B027
         """Put the underlying modules in eval mode. Default is a no-op."""

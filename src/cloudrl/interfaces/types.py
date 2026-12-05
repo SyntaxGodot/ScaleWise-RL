@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from enum import Enum, IntEnum, auto
+from dataclasses import dataclass
+from enum import IntEnum, StrEnum
 from typing import NewType
 
 import numpy as np
@@ -31,7 +31,7 @@ StepId = NewType("StepId", int)
 TraceId = NewType("TraceId", str)
 
 
-class ActionSpaceKind(str, Enum):
+class ActionSpaceKind(StrEnum):
     """Kind of action space exposed by an environment or agent.
 
     Attributes:
@@ -47,7 +47,7 @@ class ActionSpaceKind(str, Enum):
     DICT = "dict"
 
 
-class SLAKind(str, Enum):
+class SLAKind(StrEnum):
     """Service-level-agreement signal that an environment must track.
 
     Attributes:

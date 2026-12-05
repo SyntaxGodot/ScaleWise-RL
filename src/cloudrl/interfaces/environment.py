@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Any, Mapping, SupportsFloat
+from collections.abc import Mapping
+from typing import Any, SupportsFloat
 
 import numpy as np
 import numpy.typing as npt
 
-from cloudrl.interfaces.types import ActionSpaceKind, RNG
+from cloudrl.interfaces.types import RNG, ActionSpaceKind
 
 ObservationT = npt.NDArray[np.float32]
 ActionT = npt.NDArray[np.generic] | int
@@ -71,5 +72,5 @@ class CloudEnvABC(ABC):
     def unwrapped_simulator_id(self) -> str:
         """Stable string ID of the underlying simulator (for tracking)."""
 
-    def close(self) -> None:
+    def close(self) -> None:  # noqa: B027
         """Release env resources. Default is a no-op."""

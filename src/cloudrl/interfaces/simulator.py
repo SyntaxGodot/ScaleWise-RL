@@ -9,19 +9,19 @@ deterministic given a seed and an action sequence.
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Any, Mapping
+from typing import Any
 
 import numpy as np
 import numpy.typing as npt
 
 from cloudrl.interfaces.types import (
-    MoneyPower,
-    ResourceVector,
     RNG,
+    MoneyPower,
+    SimTime,
     SLABudget,
     SLAKind,
-    SimTime,
 )
 
 # A node-level occupancy snapshot is (cpu_util, mem_util, net_util) in [0, 1].
@@ -93,9 +93,7 @@ class ClusterState:
         """
         if self.p95_latency_ms > budget.p95_latency_ms:
             return True
-        if self.availability < budget.availability:
-            return True
-        return False
+        return self.availability < budget.availability
 
 
 @dataclass(frozen=True, slots=True)
@@ -181,5 +179,5 @@ class SimulatorABC(ABC):
     def horizon(self) -> int:
         """Maximum number of steps per episode before ``done`` is forced."""
 
-    def close(self) -> None:
+    def close(self) -> None:  # noqa: B027
         """Release any resources (threads, files). Default is a no-op."""

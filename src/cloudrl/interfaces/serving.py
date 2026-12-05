@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Any, Mapping, Sequence
-
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
+from typing import Any
+
 import numpy as np
 import numpy.typing as npt
 
@@ -64,9 +65,7 @@ class InferenceServiceABC(ABC):
         """Run a single inference."""
 
     @abstractmethod
-    def predict_batch(
-        self, requests: Sequence[PredictRequest]
-    ) -> Sequence[PredictResponse]:
+    def predict_batch(self, requests: Sequence[PredictRequest]) -> Sequence[PredictResponse]:
         """Run a batch inference (may be vectorised)."""
 
     @property
@@ -78,5 +77,5 @@ class InferenceServiceABC(ABC):
     def health(self) -> Mapping[str, Any]:
         """Return a JSON-serialisable health payload."""
 
-    def shutdown(self) -> None:
+    def shutdown(self) -> None:  # noqa: B027
         """Release GPU/CPU resources. Default is a no-op."""
