@@ -1,0 +1,7 @@
+# Default training configuration for the DQN agent
+experiment_name: "dqn_baseline_run_01"
+seed: 42
+total_steps: 10000
+batch_size: 32
+eval_interval: 1000
+checkpoint_interval: 5000
