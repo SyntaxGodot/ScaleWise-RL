@@ -17,6 +17,7 @@
   <p>
     <a href="#-overview">Overview</a> •
     <a href="#-architecture">Architecture</a> •
+    <a href="#-visual-overview--curves">Graphs &amp; Curves</a> •
     <a href="#-quickstart">Quickstart</a> •
     <a href="#-docker-stack">Docker</a> •
     <a href="#-project-structure">Structure</a> •
@@ -137,6 +138,51 @@ sequenceDiagram
         T->>A: update(batch)
         Note over A: Agent updates weights<br/>using modified reward (R - λC)
     end
+```
+
+---
+
+## 📊 Visual Overview &amp; Curves
+
+> *Illustrative curves showing the expected behavior of ScaleWise-RL's diurnal workload, Lagrangian constraint convergence, and serving topology.*
+
+### 1. Diurnal Workload vs. Proactive Scaling Curve (24h Cycle)
+
+Bars represent incoming request intensity across a 24-hour diurnal cycle, and the curve shows proactive server capacity scaling:
+
+```mermaid
+xychart-beta
+    title "24h Diurnal Load vs. Active Server Capacity"
+    x-axis ["00h", "03h", "06h", "09h", "12h", "15h", "18h", "21h", "24h"]
+    y-axis "Normalized Load / Active Servers" 0 --> 12
+    bar [2, 1, 3, 7, 10, 9, 8, 5, 2]
+    line [2, 2, 4, 8, 10, 9, 8, 5, 3]
+```
+
+### 2. Constrained RL Convergence (Cost &amp; p95 Latency)
+
+As training progresses, the Lagrangian multiplier $\lambda$ guides the policy to reduce p95 latency below the SLA budget while keeping episode cost low:
+
+```mermaid
+xychart-beta
+    title "p95 Latency (ms) & Episode Cost Across Training"
+    x-axis ["0k", "10k", "20k", "30k", "40k", "50k", "60k", "70k", "80k"]
+    y-axis "p95 Latency (ms) / Cost Index" 0 --> 320
+    bar [280, 250, 225, 205, 190, 175, 168, 162, 158]
+    line [295, 260, 230, 198, 185, 172, 165, 160, 155]
+```
+
+### 3. Serving &amp; Observability Graph
+
+```mermaid
+flowchart LR
+    C[Client / Cluster] -->|POST /predict| API[FastAPI Inference]
+    API -->|Observation| POL[Trained PPO / DQN Policy]
+    POL -->|Scale Action| API
+    API -->|Metrics| PROM[Prometheus /metrics]
+    API -->|Cache| RED[(Redis)]
+    TRN[Trainer] -->|Logs &amp; Artifacts| MLF[MLflow Tracking]
+    MLF -->|Backend Store| PG[(PostgreSQL)]
 ```
 
 ---
