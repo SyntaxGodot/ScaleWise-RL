@@ -29,4 +29,4 @@ class MLflowMetricRouter:
         """
         if not self.enabled:
             return
-        self._mlflow.log_metrics(metrics, step=step)
+        self._mlflow.log_metrics(dict(metrics), step=step)

@@ -25,11 +25,11 @@ class ReplayBuffer:
         self.size = 0
 
         # Pre-allocate memory for efficiency
-        self.obs = np.zeros((capacity, obs_dim), dtype=np.float32)
-        self.actions = np.zeros(capacity, dtype=np.int64)
-        self.rewards = np.zeros(capacity, dtype=np.float32)
-        self.next_obs = np.zeros((capacity, obs_dim), dtype=np.float32)
-        self.dones = np.zeros(capacity, dtype=np.float32)
+        self.obs: npt.NDArray[np.float32] = np.zeros((capacity, obs_dim), dtype=np.float32)
+        self.actions: npt.NDArray[np.int64] = np.zeros(capacity, dtype=np.int64)
+        self.rewards: npt.NDArray[np.float32] = np.zeros(capacity, dtype=np.float32)
+        self.next_obs: npt.NDArray[np.float32] = np.zeros((capacity, obs_dim), dtype=np.float32)
+        self.dones: npt.NDArray[np.float32] = np.zeros(capacity, dtype=np.float32)
 
         self._rng = np.random.default_rng(seed)
 

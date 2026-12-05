@@ -20,7 +20,10 @@ class Simulator(SimulatorABC):
         self.num_servers = num_servers
         self.budget = budget or SLABudget()
         self.state = ClusterState.initial(num_servers)
-        self._action_spec = {"kind": "discrete", "shape": ()}  # Simple scalar action for now
+        self._action_spec: dict[str, object] = {
+            "kind": "discrete",
+            "shape": (),
+        }  # Simple scalar action for now
 
     def reset(self) -> IClusterState:
         """Reset the simulator to time 0."""

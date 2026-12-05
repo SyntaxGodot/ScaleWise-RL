@@ -6,6 +6,7 @@ from collections.abc import Mapping
 from typing import Any
 
 import numpy as np
+import numpy.typing as npt
 
 from cloudrl.interfaces.environment import ActionT, CloudEnvABC, ObservationT
 from cloudrl.interfaces.types import RNG, ActionSpaceKind, SLAKind
@@ -93,7 +94,7 @@ class CloudEnv(CloudEnvABC):
         cpu_util = state.cpu_utilization.copy()
 
         # 2. Server status (1.0 if active, 0.0 if off)
-        status = np.zeros(self.num_servers, dtype=np.float32)
+        status: npt.NDArray[np.float32] = np.zeros(self.num_servers, dtype=np.float32)
         status[: state.active_servers] = 1.0
 
         # 3. Time feature (normalized)

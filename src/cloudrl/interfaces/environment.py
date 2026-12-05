@@ -2,15 +2,15 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from collections.abc import Mapping
-from typing import Any, SupportsFloat
+from typing import Any, SupportsFloat, TypeAlias
 
 import numpy as np
 import numpy.typing as npt
 
 from cloudrl.interfaces.types import RNG, ActionSpaceKind
 
-ObservationT = npt.NDArray[np.float32]
-ActionT = npt.NDArray[np.generic] | int
+ObservationT: TypeAlias = npt.NDArray[np.float32]
+ActionT: TypeAlias = npt.NDArray[np.generic] | int
 
 
 class CloudEnvABC(ABC):
