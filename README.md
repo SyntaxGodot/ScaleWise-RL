@@ -15,13 +15,13 @@
 ---
 
 **🌍 Read this README in your language:** 
-[🇫🇷 Français](#-français) · [🇪🇸 Español](#-español) · [🇩🇪 Deutsch](#-deutsch) · [🇨🇳 中文](#-中文) · [🇯🇵 日本語](#-日本語)
+[🇫🇷 Français](#-français) · [🇪🇸 Español](#-español) · [🇩🇪 Deutsch](#-deutsch) · [🇨🇳 中文](#-中文) · [🇯🇵 日本語](#-日本語) · [🇷🇺 Русский](#-русский)
 
 ---
 
 ## 🇬🇧 English
 
-**ScaleWise-RL** is a production-grade, open-source Reinforcement Learning platform designed for **autoscaling, job scheduling, and resource allocation** in cloud clusters and 5G networks. Traditional autoscalers rely on static thresholds and react *after* latency has already degraded. CloudRL uses **Constrained Reinforcement Learning (CRL)** to proactively optimize for cost and energy while mathematically guaranteeing SLA constraints (e.g., p95 latency < 200ms).
+**ScaleWise-RL** is a production-grade, open-source Reinforcement Learning platform designed for **autoscaling, job scheduling, and resource allocation** in cloud clusters and 5G networks. Traditional autoscalers rely on static thresholds and react *after* latency has already degraded. ScaleWise-RL uses **Constrained Reinforcement Learning (CRL)** to proactively optimize for cost and energy while mathematically guaranteeing SLA constraints (e.g., p95 latency < 200ms).
 
 ### 📖 Overview
 
@@ -120,7 +120,7 @@ sequenceDiagram
 
 ### 🚀 Quickstart
 
-CloudRL uses [`uv`](https://github.com/astral-sh/uv) for blazing-fast dependency management.
+ScaleWise-RL uses [`uv`](https://github.com/astral-sh/uv) for blazing-fast dependency management.
 
 ```bash
 # 1. Clone the repository
@@ -395,6 +395,50 @@ graph TD
 ```
 
 ### 🚀 クイックスタート
+
+```bash
+git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
+cd ScaleWise-RL
+uv sync
+uv run pytest tests/ -q
+uv run python scripts/train.py --config configs/training/ppo_default.yaml
+```
+
+</details>
+
+---
+
+<details>
+<summary><b>🇷🇺 Русский (Нажмите, чтобы прочитать)</b></summary>
+<br>
+
+**ScaleWise-RL** — это готовая к производству платформа обучения с подкреплением (RL) с открытым исходным кодом, предназначенная для автоматического масштабирования, планирования заданий и распределения ресурсов в облачных кластерах и сетях 5G. Она использует **RL с ограничениями** для минимизации затрат и энергии при строгом соблюдении SLA (например, задержка p95 < 200 мс).
+
+### 🏗️ Архитектура
+
+```mermaid
+graph TD
+    subgraph "Уровень приложений"
+        TRN[Цикл обучения]
+        SRV[API обслуживания]
+    end
+    subgraph "Уровень домена"
+        SIM[Симулятор]
+        ENV[Среды]
+        AGT[Агенты DQN / PPO]
+    end
+    subgraph "Уровень контрактов"
+        IFACE[cloudrl.interfaces]
+    end
+    
+    TRN --> IFACE
+    SRV --> IFACE
+    SIM -.-> IFACE
+    ENV -.-> IFACE
+    AGT -.-> IFACE
+```
+
+### 🚀 Быстрый старт
 
 ```bash
 git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
