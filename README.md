@@ -12,115 +12,6 @@
 
 ---
 
-**Select Language / Choisir la langue / Seleccionar idioma / Sprache wählen / 选择语言 / 言語を選択:**
-
-<details>
-<summary><b>🇫🇷 Français (Cliquez pour afficher)</b></summary>
-<br>
-
-**ScaleWise-RL** est une plateforme d'Apprentissage par Renforcement (RL) open-source de qualité industrielle pour l'autoscaling, l'ordonnancement des tâches et l'allocation de ressources dans les clusters cloud et les réseaux 5G.
-
-- **RL Contraint** : Les multiplicateurs de Lagrange garantissent les SLA (ex: latence p95 < 200ms).
-- **Architecture Hexagonale** : Séparation stricte des interfaces et de l'infrastructure.
-- **Simulateur réaliste** : Modèles de puissance DVFS, latence de file d'attente.
-- **Serving en production** : FastAPI + Prometheus + MLflow.
-
-```bash
-# Démarrage rapide
-git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
-cd ScaleWise-RL
-uv sync
-uv run python scripts/train.py --config configs/training/ppo_default.yaml
-```
-
-</details>
-
-<details>
-<summary><b>🇪🇸 Español (Haga clic para expandir)</b></summary>
-<br>
-
-**ScaleWise-RL** es una plataforma de Aprendizaje por Refuerzo (RL) de código abierto y nivel de producción para el autoescalado, la programación de trabajos y la asignación de recursos en clústeres en la nube y redes 5G.
-
-- **RL Restringido**: Los multiplicadores de Lagrange imponen los SLA.
-- **Arquitectura Hexagonal**: Separación estricta de interfaces e infraestructura.
-- **Simulador realista**: Modelos de energía DVFS y latencia de colas.
-- **Servicio en producción**: FastAPI + Prometheus + MLflow.
-
-```bash
-# Inicio Rápido
-git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
-cd ScaleWise-RL
-uv sync
-uv run python scripts/train.py --config configs/training/ppo_default.yaml
-```
-
-</details>
-
-<details>
-<summary><b>🇩🇪 Deutsch (Klicken zum Erweitern)</b></summary>
-<br>
-
-**ScaleWise-RL** ist eine produktionsreife Open-Source-Plattform für Bestärkendes Lernen (RL) für Autoscaling, Job-Scheduling und Ressourcenzuweisung in Cloud-Clustern und 5G-Netzen.
-
-- **Constraint-basiertes RL**: Lagrange-Multiplikatoren erzwingen SLAs.
-- **Hexagonale Architektur**: Strikte Trennung von Schnittstellen und Infrastruktur.
-- **Realistischer Simulator**: DVFS-Energiemodelle und Warteschlangenlatenz.
-- **Produktions-Serving**: FastAPI + Prometheus + MLflow.
-
-```bash
-# Schnellstart
-git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
-cd ScaleWise-RL
-uv sync
-uv run python scripts/train.py --config configs/training/ppo_default.yaml
-```
-
-</details>
-
-<details>
-<summary><b>🇨🇳 中文 (点击展开)</b></summary>
-<br>
-
-**ScaleWise-RL** 是一个生产级的开源强化学习 (RL) 平台，用于云集群和 5G 网络中的自动扩缩容、作业调度和资源分配。
-
-- **约束强化学习**：拉格朗日乘子强制执行 SLA。
-- **六边形架构**：接口、领域和基础设施严格分离。
-- **逼真的模拟器**：DVFS 功耗模型、排队延迟和 5G 网络切片。
-- **生产级服务**：FastAPI + Prometheus + MLflow。
-
-```bash
-# 快速开始
-git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
-cd ScaleWise-RL
-uv sync
-uv run python scripts/train.py --config configs/training/ppo_default.yaml
-```
-
-</details>
-
-<details>
-<summary><b>🇯🇵 日本語 (クリックして展開)</b></summary>
-<br>
-
-**ScaleWise-RL** は、クラウドクラスターおよび 5G ネットワークにおけるオートスケーリング、ジョブスケジューリング、リソース割り当てのための、実運用グレードのオープンソース強化学習 (RL) プラットフォームです。
-
-- **制約付き RL**: ラグランジュ乗数が SLA を強制します。
-- **ヘキサゴナルアーキテクチャ**: インターフェースとインフラストラクチャの厳密な分離。
-- **リアルなシミュレーター**: DVFS 電力モデルと待ち行列遅延。
-- **本番環境のサービング**: FastAPI + Prometheus + MLflow。
-
-```bash
-# クイックスタート
-git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
-cd ScaleWise-RL
-uv sync
-uv run python scripts/train.py --config configs/training/ppo_default.yaml
-```
-
-</details>
-
----
-
 ## 🇬🇧 English
 
 **ScaleWise-RL** is a production-grade, open-source Reinforcement Learning platform for autoscaling, job scheduling, and resource allocation in cloud clusters and 5G networks. It uses **Constrained RL** to minimize cost and energy while strictly guaranteeing SLA constraints (e.g., p95 latency < 200ms).
@@ -150,67 +41,270 @@ graph TD
 ```
 
 ### ✨ Key Features
-
-- 🧠 **Constrained RL**: Lagrangian multipliers enforce SLAs while minimizing cost.
-- 🏗️ **Hexagonal Architecture**: Strict separation of interfaces, domains, and infrastructure.
-- 📊 **Realistic Simulator**: DVFS power models, queueing latency, and 5G slicing.
-- 📦 **Real Workloads**: Google Cluster Trace and Azure Public Dataset.
-- 🚀 **Production Serving**: FastAPI + Prometheus + MLflow.
+- **Constrained RL**: Lagrangian multipliers enforce SLAs while minimizing cost.
+- **Hexagonal Architecture**: Strict separation of interfaces, domains, and infrastructure.
+- **Realistic Simulator**: DVFS power models, queueing latency, and 5G slicing.
+- **Production Serving**: FastAPI + Prometheus + MLflow.
 
 ### 🚀 Quickstart
 
 ```bash
-# 1. Clone and Install
 git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
 cd ScaleWise-RL
 uv sync
-
-# 2. Run Tests
 uv run pytest tests/ -q
-
-# 3. Train an Agent
 uv run python scripts/train.py --config configs/training/ppo_default.yaml
-
-# 4. Serve the Model
-uv run python scripts/serve.py
 ```
 
-### 📂 Project Structure
+---
 
-```text
-ScaleWise-RL/
-├── .github/                 # CI/CD workflows, issue templates, CODEOWNERS
-├── configs/                 # YAML configurations for envs, agents, training
-├── infra/                   # Docker, Helm, Terraform, Prometheus configs
-├── notebooks/               # Jupyter notebooks for EDA and analysis
-├── src/cloudrl/             # Main Python package
-│   ├── interfaces/          # (Ports) Abstract Base Classes
-│   ├── simulator/           # (Adapter) Physics and topology
-│   ├── envs/                # (Adapter) Gymnasium wrappers
-│   ├── agents/              # (Adapter) DQN, PPO, SAC
-│   ├── constraints/         # (Adapter) Lagrangian safety
-│   ├── training/            # (Service) Training loops
-│   ├── serving/             # (Service) FastAPI backend
-│   └── ...                  # (Platform) Logging, errors, seeding, utils
-├── tests/                   # Unit, integration, and performance tests
-└── pyproject.toml           # Dependencies and tool configs
+<details>
+<summary><b>🇫🇷 Français (Cliquez pour lire)</b></summary>
+<br>
+
+**ScaleWise-RL** est une plateforme d'Apprentissage par Renforcement (RL) open-source de qualité industrielle pour l'autoscaling, l'ordonnancement des tâches et l'allocation de ressources dans les clusters cloud et les réseaux 5G. Elle utilise le **RL Contraint** pour minimiser les coûts et l'énergie tout en garantissant strictement les SLA (par exemple, latence p95 < 200ms).
+
+### 🏗️ Architecture
+
+```mermaid
+graph TD
+    subgraph "Couche Application"
+        TRN[Boucle d'entraînement]
+        SRV[API de serving]
+    end
+    subgraph "Couche Domaine"
+        SIM[Simulateur]
+        ENV[Environnements]
+        AGT[Agents DQN / PPO]
+    end
+    subgraph "Couche Contrat"
+        IFACE[cloudrl.interfaces]
+    end
+    
+    TRN --> IFACE
+    SRV --> IFACE
+    SIM -.-> IFACE
+    ENV -.-> IFACE
+    AGT -.-> IFACE
 ```
 
-### 🛠️ Technology Stack
+### ✨ Fonctionnalités clés
+- **RL Contraint** : Les multiplicateurs de Lagrange garantissent les SLA.
+- **Architecture Hexagonale** : Séparation stricte des interfaces, domaines et infrastructure.
+- **Simulateur réaliste** : Modèles de puissance DVFS, latence de file d'attente, slicing 5G.
+- **Serving en production** : FastAPI + Prometheus + MLflow.
 
-| Category | Technology |
-|----------|------------|
-| **Core** | Python 3.11, PyTorch 2.1 |
-| **RL/Simulation** | Custom DQN/PPO, SimPy (discrete event) |
-| **Data** | Pandas, Parquet, Google/Azure Traces |
-| **Serving** | FastAPI, Uvicorn, Pydantic v2 |
-| **Observability** | Prometheus, Grafana, OpenTelemetry |
-| **Infrastructure** | Docker, Docker Compose, GitHub Actions |
-| **Quality** | pytest, mypy (strict), ruff, pre-commit |
+### 🚀 Démarrage rapide
 
-### 🤝 Contributing
+```bash
+git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
+cd ScaleWise-RL
+uv sync
+uv run pytest tests/ -q
+uv run python scripts/train.py --config configs/training/ppo_default.yaml
+```
 
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
+</details>
+
+---
+
+<details>
+<summary><b>🇪🇸 Español (Haga clic para leer)</b></summary>
+<br>
+
+**ScaleWise-RL** es una plataforma de Aprendizaje por Refuerzo (RL) de código abierto y nivel de producción para el autoescalado, la programación de trabajos y la asignación de recursos en clústeres en la nube y redes 5G. Utiliza **RL Restringido** para minimizar el coste y la energía mientras garantiza estrictamente los SLA (por ejemplo, latencia p95 < 200ms).
+
+### 🏗️ Arquitectura
+
+```mermaid
+graph TD
+    subgraph "Capa de Aplicación"
+        TRN[Bucle de Entrenamiento]
+        SRV[API de Servicio]
+    end
+    subgraph "Capa de Dominio"
+        SIM[Simulador]
+        ENV[Entornos]
+        AGT[Agentes DQN / PPO]
+    end
+    subgraph "Capa de Contrato"
+        IFACE[cloudrl.interfaces]
+    end
+    
+    TRN --> IFACE
+    SRV --> IFACE
+    SIM -.-> IFACE
+    ENV -.-> IFACE
+    AGT -.-> IFACE
+```
+
+### ✨ Características clave
+- **RL Restringido**: Los multiplicadores de Lagrange imponen los SLA.
+- **Arquitectura Hexagonal**: Separación estricta de interfaces, dominios e infraestructura.
+- **Simulador realista**: Modelos de energía DVFS, latencia de colas y segmentación 5G.
+- **Servicio en producción**: FastAPI + Prometheus + MLflow.
+
+### 🚀 Inicio Rápido
+
+```bash
+git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
+cd ScaleWise-RL
+uv sync
+uv run pytest tests/ -q
+uv run python scripts/train.py --config configs/training/ppo_default.yaml
+```
+
+</details>
+
+---
+
+<details>
+<summary><b>🇩🇪 Deutsch (Klicken zum Lesen)</b></summary>
+<br>
+
+**ScaleWise-RL** ist eine produktionsreife Open-Source-Plattform für Bestärkendes Lernen (RL) für Autoscaling, Job-Scheduling und Ressourcenzuweisung in Cloud-Clustern und 5G-Netzen. Es verwendet **Constraint-basiertes RL**, um Kosten und Energie zu minimieren und gleichzeitig SLAs (z. B. p95-Latenz < 200ms) streng zu garantieren.
+
+### 🏗️ Architektur
+
+```mermaid
+graph TD
+    subgraph "Anwendungsschicht"
+        TRN[Trainingsschleife]
+        SRV[Serving-API]
+    end
+    subgraph "Domänenschicht"
+        SIM[Simulator]
+        ENV[Umgebungen]
+        AGT[DQN / PPO Agenten]
+    end
+    subgraph "Vertragsschicht"
+        IFACE[cloudrl.interfaces]
+    end
+    
+    TRN --> IFACE
+    SRV --> IFACE
+    SIM -.-> IFACE
+    ENV -.-> IFACE
+    AGT -.-> IFACE
+```
+
+### ✨ Hauptmerkmale
+- **Constraint-basiertes RL**: Lagrange-Multiplikatoren erzwingen SLAs.
+- **Hexagonale Architektur**: Strikte Trennung von Schnittstellen, Domänen und Infrastruktur.
+- **Realistischer Simulator**: DVFS-Energiemodelle, Warteschlangenlatenz und 5G-Slicing.
+- **Produktions-Serving**: FastAPI + Prometheus + MLflow.
+
+### 🚀 Schnellstart
+
+```bash
+git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
+cd ScaleWise-RL
+uv sync
+uv run pytest tests/ -q
+uv run python scripts/train.py --config configs/training/ppo_default.yaml
+```
+
+</details>
+
+---
+
+<details>
+<summary><b>🇨🇳 中文 (点击阅读)</b></summary>
+<br>
+
+**ScaleWise-RL** 是一个生产级的开源强化学习 (RL) 平台，用于云集群和 5G 网络中的自动扩缩容、作业调度和资源分配。它使用**约束强化学习**来最小化成本和能耗，同时严格保证 SLA（例如，p95 延迟 < 200ms）。
+
+### 🏗️ 架构
+
+```mermaid
+graph TD
+    subgraph "应用层"
+        TRN[训练循环]
+        SRV[服务 API]
+    end
+    subgraph "领域层"
+        SIM[模拟器]
+        ENV[环境]
+        AGT[DQN / PPO 智能体]
+    end
+    subgraph "契约层"
+        IFACE[cloudrl.interfaces]
+    end
+    
+    TRN --> IFACE
+    SRV --> IFACE
+    SIM -.-> IFACE
+    ENV -.-> IFACE
+    AGT -.-> IFACE
+```
+
+### ✨ 核心特性
+- **约束强化学习**：拉格朗日乘子强制执行 SLA。
+- **六边形架构**：接口、领域和基础设施严格分离。
+- **逼真的模拟器**：DVFS 功耗模型、排队延迟和 5G 网络切片。
+- **生产级服务**：FastAPI + Prometheus + MLflow。
+
+### 🚀 快速开始
+
+```bash
+git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
+cd ScaleWise-RL
+uv sync
+uv run pytest tests/ -q
+uv run python scripts/train.py --config configs/training/ppo_default.yaml
+```
+
+</details>
+
+---
+
+<details>
+<summary><b>🇯🇵 日本語 (クリックして読む)</b></summary>
+<br>
+
+**ScaleWise-RL** は、クラウドクラスターおよび 5G ネットワークにおけるオートスケーリング、ジョブスケジューリング、リソース割り当てのための、実運用グレードのオープンソース強化学習 (RL) プラットフォームです。**制約付き RL** を使用して、SLA (例: p95 レイテンシ < 200ms) を厳密に保証しながら、コストとエネルギーを最小限に抑えます。
+
+### 🏗️ アーキテクチャ
+
+```mermaid
+graph TD
+    subgraph "アプリケーション層"
+        TRN[トレーニングループ]
+        SRV[サービング API]
+    end
+    subgraph "ドメイン層"
+        SIM[シミュレーター]
+        ENV[環境]
+        AGT[DQN / PPO エージェント]
+    end
+    subgraph "契約層"
+        IFACE[cloudrl.interfaces]
+    end
+    
+    TRN --> IFACE
+    SRV --> IFACE
+    SIM -.-> IFACE
+    ENV -.-> IFACE
+    AGT -.-> IFACE
+```
+
+### ✨ 主な特徴
+- **制約付き RL**: ラグランジュ乗数が SLA を強制します。
+- **ヘキサゴナルアーキテクチャ**: インターフェース、ドメイン、インフラストラクチャの厳密な分離。
+- **リアルなシミュレーター**: DVFS 電力モデル、待ち行列遅延、5G スライシング。
+- **本番環境のサービング**: FastAPI + Prometheus + MLflow。
+
+### 🚀 クイックスタート
+
+```bash
+git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
+cd ScaleWise-RL
+uv sync
+uv run pytest tests/ -q
+uv run python scripts/train.py --config configs/training/ppo_default.yaml
+```
+
+</details>
 
 ---
 
