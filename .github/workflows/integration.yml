@@ -13,20 +13,33 @@ jobs:
       - uses: actions/checkout@v4
       
       - name: Build and start the stack
-        run: docker-compose up -d --build
+        # Use "docker compose" (v2 syntax) instead of "docker-compose"
+        run: docker compose -f docker-compose.yml up -d --build
         
       - name: Wait for API to be healthy
         run: |
           echo "Waiting for API to start..."
-          sleep 10
-          curl --fail http://localhost:8000/health || exit 1
+          for i in {1..30}; do
+            if curl --silent --fail http://localhost:8000/health; then
+              echo "API is healthy!"
+              exit 0
+            fi
+            echo "Attempt $i: API not ready, sleeping 5s..."
+            sleep 5
+          done
+          echo "API did not become healthy in time"
+          exit 1
           
       - name: Run an integration query
         run: |
           curl -X POST http://localhost:8000/predict \
             -H "Content-Type: application/json" \
-            -d '{"observation": [0.5, 0.5, 0.5, 1.0, 1.0, 1.0, 0.0]}'
+            -d '{"observation": [0.5, 0.5, 0.5, 1.0, 1.0, 1.0, 0.0], "deterministic": true}'
+            
+      - name: Dump logs on failure
+        if: failure()
+        run: docker compose logs
             
       - name: Tear down
         if: always()
-        run: docker-compose down -v
+        run: docker compose -f docker-compose.yml down -v
