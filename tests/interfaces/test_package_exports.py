@@ -39,7 +39,7 @@ def test_no_intra_repo_imports_in_interfaces() -> None:
     allowed_prefixes = ("cloudrl.interfaces", "numpy", "torch", "pydantic")
     stdlib_ok = {
         "__future__", "abc", "dataclasses", "enum", "typing", "collections", "types",
-        "collections.abc", "os", "sys", "json", "math", "time",
+        "collections.abc", "os", "sys", "json", "math", "time", "builtins",
     }
     for mod in pkgutil.iter_modules(pkg.__path__):
         m = importlib.import_module(f"cloudrl.interfaces.{mod.name}")
