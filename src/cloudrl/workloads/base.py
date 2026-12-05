@@ -23,15 +23,15 @@ class WorkloadSource(WorkloadSourceABC):
     def horizon(self) -> SimTime:
         return self._horizon
 
-    def arrivals_between(self, start: SimTime, end: SimTime) -> list[TraceRecord]:
+    def arrivals_between(self, start: SimTime, end: SimTime) -> list[ITraceRecord]:
         """Default implementation (inefficient for large traces)."""
         return []
 
-    def peek(self) -> TraceRecord | None:
+    def peek(self) -> ITraceRecord | None:
         return None
 
     def reset(self) -> None:
         pass
 
-    def __iter__(self) -> Iterator[TraceRecord]:
+    def __iter__(self) -> Iterator[ITraceRecord]:
         raise NotImplementedError

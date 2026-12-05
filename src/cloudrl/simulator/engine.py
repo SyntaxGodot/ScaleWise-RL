@@ -92,6 +92,10 @@ class Simulator(SimulatorABC):
         """Adapter stub; state conversion lives in state.py."""
         raise NotImplementedError
 
+    def to_interface(self) -> IClusterState:  # noqa: D401
+        """Adapter stub; state conversion lives in state.py."""
+        raise NotImplementedError
+
     @property
     def horizon(self) -> int:
         return 24

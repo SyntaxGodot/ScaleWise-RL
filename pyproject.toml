@@ -54,6 +54,12 @@ python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true
+explicit_package_bases = true
+exclude = ["^\\.venv/", "^venv/", "^node_modules/"]
+
+[[tool.mypy.overrides]]
+module = ["jax.*", "jaxlib.*", "numpy.*", "torch.*"]
+follow_imports = "skip"
 
 [tool.ruff]
 line-length = 100
