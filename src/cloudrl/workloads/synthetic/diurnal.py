@@ -14,13 +14,12 @@ class DiurnalWorkload(WorkloadSource):
     """Generates a workload that follows a sine wave (daily peak)."""
 
     def __init__(
-        self, 
-        base_rate: float, 
+        self,
+        base_rate: float,
         amplitude: float,
-        horizon: float = 86400.0, # 24 hours
-        seed: int = 42
+        horizon: float = 86400.0,
+        seed: int = 42,
     ) -> None:
-        """Initialize the generator."""
         super().__init__("synthetic_diurnal", horizon)
         self.base_rate = base_rate
         self.amplitude = amplitude
@@ -30,22 +29,19 @@ class DiurnalWorkload(WorkloadSource):
     def _generate(self) -> list[TraceRecord]:
         records = []
         t = 0.0
-        
-        while t < self.horizon:
-            # Rate varies sinusoidally over the day
-            current_rate = self.base_rate + self.amplitude * np.sin(2 * np.pi * t / self.horizon)
+        while t < float(self.horizon):
+            current_rate = self.base_rate + self.amplitude * np.sin(2 * np.pi * t / float(self.horizon))
             current_rate = max(0.01, current_rate)
-            
             inter_arrival = self._rng.exponential(1.0 / current_rate)
             t += inter_arrival
-            if t >= self.horizon:
+            if t >= float(self.horizon):
                 break
-                
             demand = ResourceVector(cpu_cores=0.5, memory_gib=1.0, network_gbps=0.05)
             records.append(TraceRecord(
                 arrival_time=SimTime(t),
                 duration=5.0,
-                demand=demand
+                demand=demand,
+                trace_id=self.trace_id,
             ))
         return records
 
