@@ -10,7 +10,7 @@ jobs:
   docker-compose-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Build and start the stack
         # Use "docker compose" (v2 syntax) instead of "docker-compose"
