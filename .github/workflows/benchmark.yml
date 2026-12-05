@@ -23,10 +23,10 @@ jobs:
         run: uv sync --all-extras
         
       - name: Run pytest-benchmark
-        # FIX: Use -e to ensure the local .venv is used
-        run: uv run pytest tests/ -q --benchmark-only --benchmark-json output.json
-        
+        run: uv run pytest tests/ -q --no-cov --benchmark-only --benchmark-json output.json
+
       - name: Store benchmark result
+        if: hashFiles('output.json') != ''
         uses: benchmark-action/github-action-benchmark@v1
         with:
           tool: 'pytest'
