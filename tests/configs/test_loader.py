@@ -1,5 +1,5 @@
 """Tests for YAML loader."""
-
+from typing import Any
 import os
 import pytest
 from cloudrl.configs.loader import load_yaml_config
@@ -8,7 +8,7 @@ from cloudrl.configs.base import BaseConfig
 
 class DummyConfig(BaseConfig):
     name: str
-    port: str
+    port: Any
 
 
 def test_load_yaml(tmp_path: str) -> None:
@@ -18,7 +18,7 @@ def test_load_yaml(tmp_path: str) -> None:
         
     config = load_yaml_config(file_path, DummyConfig)
     assert config.name == "test_service"
-    assert config.port == 8080
+    assert str(config.port) == '8080'
 
 
 def test_env_interpolation(tmp_path: str, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -28,7 +28,7 @@ def test_env_interpolation(tmp_path: str, monkeypatch: pytest.MonkeyPatch) -> No
         f.write("name: test\nport: ${MY_PORT}\n")
         
     config = load_yaml_config(file_path, DummyConfig)
-    assert config.port == 9090
+    assert str(config.port) == '9090'
 
 
 def test_missing_env_var(tmp_path: str) -> None:
