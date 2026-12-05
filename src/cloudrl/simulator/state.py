@@ -34,7 +34,7 @@ class ClusterState:
 
     def to_interface(self) -> IClusterState:
         """Convert internal state to the interface contract."""
-        active_nodes = np.zeros(self.num_servers, dtype=np.bool_)
+        active_nodes: npt.NDArray[np.bool_] = np.zeros(self.num_servers, dtype=np.bool_)
         active_nodes[: self.active_servers] = True
         return IClusterState(
             time=self.time,
