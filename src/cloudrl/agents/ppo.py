@@ -16,7 +16,7 @@ from cloudrl.interfaces.agent import ActResult, AgentABC, UpdateStats
 from cloudrl.interfaces.types import AgentId
 
 
-class ActorCritic(nn.Module):
+class ActorCritic(nn.Module):  # type: ignore[misc]
     """Actor-Critic network for PPO."""
 
     def __init__(self, obs_dim: int, action_dim: int, hidden_dim: int = 64) -> None:
@@ -77,11 +77,11 @@ class PPOAgent(AgentABC):
 
             if deterministic:
                 action = int(logits.argmax(dim=1).item())
-                log_prob = float(dist.log_prob(torch.tensor(action)).item())  # type: ignore[no-untyped-call]
+                log_prob = float(dist.log_prob(torch.tensor(action)).item())
             else:
-                action_tensor = dist.sample()  # type: ignore[no-untyped-call]
+                action_tensor = dist.sample()
                 action = int(action_tensor.item())
-                log_prob = float(dist.log_prob(action_tensor).item())  # type: ignore[no-untyped-call]
+                log_prob = float(dist.log_prob(action_tensor).item())
 
         return ActResult(action=action, log_prob=log_prob, value=float(value.item()))
 
@@ -96,8 +96,8 @@ class PPOAgent(AgentABC):
         logits, values = self.net(obs)
         values = values.squeeze(-1)
         dist = Categorical(logits=logits)
-        new_log_probs = dist.log_prob(actions)  # type: ignore[no-untyped-call]
-        entropy = dist.entropy().mean()  # type: ignore[no-untyped-call]
+        new_log_probs = dist.log_prob(actions)
+        entropy = dist.entropy().mean()
 
         # Ratio (pi_theta / pi_theta_old)
         ratio = torch.exp(new_log_probs - old_log_probs)

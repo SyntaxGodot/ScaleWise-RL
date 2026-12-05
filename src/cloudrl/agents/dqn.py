@@ -17,7 +17,7 @@ from cloudrl.interfaces.agent import ActResult, AgentABC, UpdateStats
 from cloudrl.interfaces.types import AgentId
 
 
-class QNetwork(nn.Module):
+class QNetwork(nn.Module):  # type: ignore[misc]
     """Simple MLP for Q-value estimation."""
 
     def __init__(self, obs_dim: int, action_dim: int, hidden_dim: int = 64) -> None:
@@ -31,7 +31,7 @@ class QNetwork(nn.Module):
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.net(x)  # type: ignore[no-any-return]
+        return self.net(x)
 
 
 class DQNAgent(AgentABC):

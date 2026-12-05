@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from collections.abc import MutableMapping
 from datetime import UTC
-from typing import Any
+from typing import Any, cast
 
 import structlog
 
@@ -94,5 +94,5 @@ def get_logger(name: str | None = None) -> structlog.stdlib.BoundLogger:
         A configured structlog BoundLogger.
     """
     if name:
-        return structlog.get_logger(name)
-    return structlog.get_logger()
+        return cast(structlog.stdlib.BoundLogger, structlog.get_logger(name))
+    return cast(structlog.stdlib.BoundLogger, structlog.get_logger())

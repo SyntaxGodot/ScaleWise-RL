@@ -6,7 +6,7 @@ from collections.abc import Iterator
 
 import numpy as np
 
-from cloudrl.interfaces.types import ResourceVector, SimTime
+from cloudrl.interfaces.types import ResourceVector, Seconds, SimTime
 from cloudrl.interfaces.workload import TraceRecord
 from cloudrl.workloads.base import WorkloadSource
 
@@ -43,8 +43,9 @@ class DiurnalWorkload(WorkloadSource):
             records.append(
                 TraceRecord(
                     arrival_time=SimTime(t),
-                    duration=5.0,
+                    duration=Seconds(5.0),
                     demand=demand,
+                    tenant_id="default",
                     trace_id=self.trace_id,
                 )
             )
