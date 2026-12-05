@@ -1,3 +1,5 @@
 # Agents API
 
-::: cloudrl.agents
+::: cloudrl.agents.dqn
+
+::: cloudrl.agents.ppo
