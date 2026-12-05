@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Iterator
+from collections.abc import Iterator
 
 from cloudrl.interfaces.types import SimTime, TraceId
-from cloudrl.interfaces.workload import TraceRecord, WorkloadSourceABC
+from cloudrl.interfaces.workload import TraceRecord as ITraceRecord
+from cloudrl.interfaces.workload import WorkloadSourceABC
 
 
 class WorkloadSource(WorkloadSourceABC):

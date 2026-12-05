@@ -7,13 +7,12 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import logging
 
 from cloudrl.agents import DQNAgent, PPOAgent
 from cloudrl.configs.loader import load_yaml_config
 from cloudrl.configs.training import TrainingConfig
 from cloudrl.envs import make_env
-from cloudrl.logging import configure_logging, LoggingConfig, get_logger
+from cloudrl.logging import LoggingConfig, configure_logging, get_logger
 from cloudrl.seeding import SeedManager
 from cloudrl.training import Trainer
 
@@ -28,13 +27,13 @@ def main() -> None:
 
     # 1. Load config
     config: TrainingConfig = load_yaml_config(args.config, TrainingConfig)
-    
+
     # 2. Setup Logging
     configure_logging(LoggingConfig(level="INFO"))
     logger.info(f"Starting training: {config.experiment_name}")
 
     # 3. Setup Determinism
-    seed_manager = SeedManager(base_seed=config.seed)
+    SeedManager(base_seed=config.seed)
 
     # 4. Create Environment
     env = make_env("SmallCluster-v0", seed=config.seed)
@@ -55,7 +54,7 @@ def main() -> None:
         batch_size=config.batch_size,
         checkpoint_interval=config.checkpoint_interval,
     )
-    
+
     result = trainer.run()
     logger.info(f"Training complete. Best return: {result.best_eval_return}")
 
