@@ -27,8 +27,8 @@
 
 ---
 
-**🌍 Translations:**
-[🇫🇷 Français](#fr) · [🇪🇸 Español](#es) · [🇩🇪 Deutsch](#de) · [🇨🇳 中文](#zh) · [🇯🇵 日本語](#ja) · [🇷🇺 Русский](#ru)
+**🌍 Languages:**
+**🇬🇧 English** · [🇫🇷 Français](README.fr.md) · [🇪🇸 Español](README.es.md) · [🇩🇪 Deutsch](README.de.md) · [🇨🇳 中文](README.zh.md) · [🇯🇵 日本語](README.ja.md) · [🇷🇺 Русский](README.ru.md)
 
 ---
 
@@ -292,110 +292,6 @@ ScaleWise-RL/
 ## 🤝 Contributing
 
 Contributions are welcome! Please read the [Contributing Guide](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) before opening a pull request.
-
----
-
-<a id="fr"></a>
-<details>
-<summary><b>🇫🇷 Français (Cliquez pour lire)</b></summary>
-<br>
-
-**ScaleWise-RL** est une plateforme d'Apprentissage par Renforcement (RL) open-source pour l'autoscaling, l'ordonnancement des tâches et l'allocation de ressources dans les clusters cloud et les réseaux 5G. Elle utilise le **RL Contraint** pour minimiser les coûts et l'énergie tout en garantissant strictement les SLA (latence p95 &lt; 200 ms).
-
-```bash
-git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
-cd ScaleWise-RL
-uv sync --all-extras
-uv run pytest tests/ -q
-uv run python scripts/train.py --config configs/tranining/ppo_default.yaml --agent ppo
-```
-
-</details>
-
-<a id="es"></a>
-<details>
-<summary><b>🇪🇸 Español (Haga clic para leer)</b></summary>
-<br>
-
-**ScaleWise-RL** es una plataforma de Aprendizaje por Refuerzo (RL) de código abierto para el autoescalado, la programación de trabajos y la asignación de recursos en clústeres en la nube y redes 5G. Utiliza **RL Restringido** para minimizar el coste y la energía garantizando estrictamente los SLA (latencia p95 &lt; 200 ms).
-
-```bash
-git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
-cd ScaleWise-RL
-uv sync --all-extras
-uv run pytest tests/ -q
-uv run python scripts/train.py --config configs/tranining/ppo_default.yaml --agent ppo
-```
-
-</details>
-
-<a id="de"></a>
-<details>
-<summary><b>🇩🇪 Deutsch (Klicken zum Lesen)</b></summary>
-<br>
-
-**ScaleWise-RL** ist eine Open-Source-Plattform für Bestärkendes Lernen (RL) für Autoscaling, Job-Scheduling und Ressourcenzuweisung in Cloud-Clustern und 5G-Netzen. Sie nutzt **Constraint-basiertes RL**, um Kosten und Energie zu minimieren und gleichzeitig SLAs (p95-Latenz &lt; 200 ms) einzuhalten.
-
-```bash
-git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
-cd ScaleWise-RL
-uv sync --all-extras
-uv run pytest tests/ -q
-uv run python scripts/train.py --config configs/tranining/ppo_default.yaml --agent ppo
-```
-
-</details>
-
-<a id="zh"></a>
-<details>
-<summary><b>🇨🇳 中文 (点击阅读)</b></summary>
-<br>
-
-**ScaleWise-RL** 是一个开源强化学习 (RL) 平台，用于云集群和 5G 网络中的自动扩缩容、作业调度和资源分配。它使用**约束强化学习**在严格保证 SLA（如 p95 延迟 &lt; 200 ms）的同时最小化成本和能耗。
-
-```bash
-git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
-cd ScaleWise-RL
-uv sync --all-extras
-uv run pytest tests/ -q
-uv run python scripts/train.py --config configs/tranining/ppo_default.yaml --agent ppo
-```
-
-</details>
-
-<a id="ja"></a>
-<details>
-<summary><b>🇯🇵 日本語 (クリックして読む)</b></summary>
-<br>
-
-**ScaleWise-RL** は、クラウドクラスターおよび 5G ネットワークにおけるオートスケーリング、ジョブスケジューリング、リソース割り当てのためのオープンソース強化学習 (RL) プラットフォームです。**制約付き RL** により SLA（p95 レイテンシ &lt; 200 ms）を保証しながらコストと電力を最小化します。
-
-```bash
-git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
-cd ScaleWise-RL
-uv sync --all-extras
-uv run pytest tests/ -q
-uv run python scripts/train.py --config configs/tranining/ppo_default.yaml --agent ppo
-```
-
-</details>
-
-<a id="ru"></a>
-<details>
-<summary><b>🇷🇺 Русский (Нажмите, чтобы прочитать)</b></summary>
-<br>
-
-**ScaleWise-RL** — это платформа обучения с подкреплением (RL) с открытым исходным кодом для автоматического масштабирования, планирования задач и распределения ресурсов в облачных кластерах и сетях 5G. Она использует **RL с ограничениями** для минимизации затрат и энергии при строгом соблюдении SLA (задержка p95 &lt; 200 мс).
-
-```bash
-git clone https://github.com/SyntaxGodot/ScaleWise-RL.git
-cd ScaleWise-RL
-uv sync --all-extras
-uv run pytest tests/ -q
-uv run python scripts/train.py --config configs/tranining/ppo_default.yaml --agent ppo
-```
-
-</details>
 
 ---
 
