@@ -19,19 +19,19 @@ from cloudrl.interfaces.simulator import (
 )
 from cloudrl.interfaces.trainer import TrainingConfigProtocol, TrainerABC
 from cloudrl.interfaces.types import (
-    MoneyPower,
-    ResourceVector,
-    SLABudget,
-    RNG,
     ActionSpaceKind,
     AgentId,
     EpisodeId,
     Money,
+    MoneyPower,
     Power,
+    ResourceVector,
+    RNG,
     Seconds,
     Severity,
     SimTime,
     SLAKind,
+    SLABudget,
     StepId,
     TraceId,
 )
@@ -54,10 +54,14 @@ __all__ = [
     "Explanation",
     "InferenceServiceABC",
     "Money",
+    "MoneyPower",        # <--- ADDED
     "Power",
     "PredictRequest",
     "PredictResponse",
+    "RNG",               # <--- ADDED
+    "ResourceVector",    # <--- ADDED
     "SLAKind",
+    "SLABudget",         # <--- ADDED
     "Seconds",
     "Severity",
     "SimTime",
