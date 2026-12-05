@@ -34,6 +34,8 @@ class ClusterState:
 
     def to_interface(self) -> IClusterState:
         """Convert internal state to the interface contract."""
+        active_nodes = np.zeros(self.num_servers, dtype=np.bool_)
+        active_nodes[: self.active_servers] = True
         return IClusterState(
             time=self.time,
             utilization=np.stack(
@@ -44,7 +46,7 @@ class ClusterState:
             throughput_rps=np.zeros(self.num_servers, dtype=np.float32),
             p95_latency_ms=0.0,
             availability=1.0,
-            active_nodes=np.ones(self.num_servers, dtype=np.bool_),
+            active_nodes=active_nodes,
             price=__import__("cloudrl.interfaces.types", fromlist=["MoneyPower"]).MoneyPower(
                 cost_usd=0.0, energy_wh=0.0
             ),
