@@ -12,11 +12,11 @@ jobs:
       - uses: actions/checkout@v4
       
       - name: Helm Lint
-        uses: WyriHaximus/github-action-helm3@v3
+        uses: WyriHaximus/github-action-helm3@v4
         with:
           exec: helm lint helm/cloudrl/
           
       - name: Helm Template
-        uses: WyriHaximus/github-action-helm3@v3
+        uses: WyriHaximus/github-action-helm3@v4
         with:
           exec: helm template helm/cloudrl/ --debug
